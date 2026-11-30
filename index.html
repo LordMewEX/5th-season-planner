@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
 <title>5th Season Production House — Planner</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -118,9 +120,10 @@
     <button data-view="eq">อุปกรณ์</button>
     <button data-view="sound">Sound Design</button>
     <button data-view="quote">ใบเสนอราคา</button>
-    <button data-view="data">สำรองข้อมูล</button>
+    <button data-view="data">ซิงก์ & สำรอง</button>
   </nav>
   <div class="spacer"></div>
+  <div id="syncBar" class="row" style="gap:6px"></div>
   <button class="btn" onclick="openJob()">+ เพิ่มงาน</button>
 </header>
 <main id="app"></main>
@@ -163,8 +166,9 @@ function seed(){
 }
 let db;
 try{db=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){db=seed()}
-const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
-save();
+const saveLocal=()=>localStorage.setItem(KEY,JSON.stringify(db));
+const save=()=>{saveLocal();if(window.scheduleCloudPush)window.scheduleCloudPush()};
+saveLocal();
 
 /* ================= HELPERS ================= */
 const $=s=>document.querySelector(s);
@@ -296,11 +300,26 @@ function vEq(){
   ${!db.eq.some(e=>e.cat==='กล้อง')?`<div class="card muted" style="font-size:14px">หมายเหตุ: ยังไม่มีกล้องในรายการ ถ้าใช้มือถือหรือยืมกล้องมาถ่าย แนะนำให้เพิ่มเป็นอุปกรณ์ด้วย จะได้เช็คคิวชนได้ครบ</div>`:''}`;
 }
 
+const maskEmail=e=>{if(!e||!e.includes('@'))return '';const[l,d]=e.split('@');return(l.length<=2?l[0]+'*':l.slice(0,2)+'***')+'@'+d};
 function vData(){
-  return `<h2>สำรองข้อมูล</h2>
-  <div class="card" style="max-width:640px">
-    <p class="muted" style="margin-top:0">ข้อมูลทั้งหมดเก็บอยู่ในเบราว์เซอร์เครื่องนี้เท่านั้น ถ้าล้างประวัติเบราว์เซอร์หรือเปลี่ยนเครื่อง ข้อมูลจะหาย <b style="color:var(--text)">ควร Export เก็บไว้เป็นระยะ</b></p>
-    <div class="row"><button class="btn" onclick="exportData()">Export (.json)</button>
+  const u=window.cloudUser||null,st=window.cloudStatus||'idle';
+  const stLabel={idle:'ยังไม่ได้ล็อกอิน (บันทึกเฉพาะในเครื่องนี้)',connecting:'กำลังเชื่อมต่อคลาวด์...',synced:'ซิงก์ข้อมูลกับคลาวด์เรียบร้อย (เข้ารหัส HTTPS & ล็อกเฉพาะเจ้าของ)',saving:'กำลังบันทึกขึ้นคลาวด์...',error:'ซิงก์คลาวด์ขัดข้อง (บันทึกไว้ในเครื่องแล้ว)'}[st]||'';
+  const rem=localStorage.getItem('5thseason_remember')!=='0';
+  return `<h2>ซิงก์ออนไลน์ & สำรองข้อมูล</h2>
+  <div class="card" style="max-width:680px;margin-bottom:16px">
+    <h3>☁ ซิงก์ข้ามคอม & โทรศัพท์อัตโนมัติ (Firebase Cloud)</h3>
+    <p class="muted" style="margin-top:4px">ระบบขอสิทธิ์แค่ยืนยันตัวตน (ไม่สามารถอ่านอีเมลหรือไฟล์ใดๆ ในบัญชี Google ของคุณได้) และฐานข้อมูลล็อกให้เฉพาะบัญชีเจ้าของเท่านั้น</p>
+    <div style="margin:12px 0;font-size:14px">สถานะ: <b style="color:${st==='synced'?'var(--ok)':st==='error'?'var(--bad)':'var(--accent)'}">${esc(stLabel)}</b>${u?`<div class="muted" style="font-size:13px;margin-top:4px">บัญชีที่เชื่อมต่อ: ${esc(maskEmail(u.email))} (ซ่อนอีเมลเต็มเพื่อความเป็นส่วนตัว)</div>`:''}</div>
+    ${!u?`<label class="chk" style="margin-bottom:12px"><input type="checkbox" ${rem?'checked':''} onchange="localStorage.setItem('5thseason_remember',this.checked?'1':'0')"> จำการล็อกอินในเครื่องส่วนตัวนี้ <span class="muted" style="font-size:12px">(ถ้าใช้เครื่องคนอื่น ให้ติ๊กออก ระบบจะล็อกเอาต์ทันทีที่ปิดแท็บ)</span></label>`:''}
+    <div class="row">
+      ${u?`<button class="btn ghost" onclick="window.forceCloudPush&&window.forceCloudPush()">อัปโหลดข้อมูลขึ้นคลาวด์ทันที</button><button class="btn ghost" onclick="window.cloudLogout&&window.cloudLogout(false)">ออกจากระบบ</button><button class="btn danger" onclick="window.cloudLogout&&window.cloudLogout(true)">ออกจากระบบ & ล้างข้อมูลในเครื่องนี้</button>`
+         :`<button class="btn" onclick="window.cloudLogin&&window.cloudLogin()">ล็อกอินด้วย Google เพื่อซิงก์ข้อมูล</button>`}
+    </div>
+  </div>
+  <div class="card" style="max-width:680px">
+    <h3>💾 สำรองข้อมูลเป็นไฟล์ (.json)</h3>
+    <p class="muted" style="margin-top:4px">ดาวน์โหลดข้อมูลทั้งหมดเก็บเป็นไฟล์สำรองในเครื่อง หรือนำเข้าจากไฟล์เดิม</p>
+    <div class="row"><button class="btn ghost" onclick="exportData()">Export (.json)</button>
     <label class="btn ghost" style="margin:0">Import<input type="file" accept=".json" style="display:none" onchange="importData(this)"></label>
     <button class="btn danger" onclick="if(confirm('ลบข้อมูลทั้งหมดและเริ่มใหม่?')){db=seed();save();render()}">รีเซ็ตทั้งหมด</button></div>
   </div>`;
@@ -927,6 +946,203 @@ function delEq(){
 }
 
 render();
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+
+const INIT_FLAG = "5thseason_cloud_init_v1";
+const firebaseConfig = {
+  apiKey: "AIzaSyDq8N-tZGlFXR2su5P69HJLqcUG0FXcp_k",
+  authDomain: "fifth-season-ph-2026.firebaseapp.com",
+  projectId: "fifth-season-ph-2026",
+  storageBucket: "fifth-season-ph-2026.firebasestorage.app",
+  messagingSenderId: "769873714239",
+  appId: "1:769873714239:web:f119d6bd84d65ae188ec8a"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const fs = getFirestore(app);
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({ prompt: "select_account" });
+
+window.cloudUser = null;
+window.cloudStatus = "idle";
+let unsub = null, pushTimer = null, lastWriteAt = 0;
+
+function drawSyncBar(){
+  const bar = document.getElementById("syncBar");
+  if(!bar) return;
+  const u = window.cloudUser, st = window.cloudStatus;
+  if(!u){
+    bar.innerHTML = `<button class="btn ghost sm" onclick="window.cloudLogin()" title="ล็อกอินเพื่อซิงก์ข้อมูลข้ามคอมและมือถือ">☁ ล็อกอินซิงก์</button>`;
+    return;
+  }
+  const map = {
+    connecting: ["var(--accent)", "เชื่อมคลาวด์..."],
+    saving: ["var(--accent)", "กำลังเซฟ..."],
+    synced: ["var(--ok)", "ซิงก์แล้ว"],
+    error: ["var(--bad)", "ซิงก์ขัดข้อง"]
+  };
+  const [col, txt] = map[st] || map.connecting;
+  bar.innerHTML = `<button class="btn ghost sm" onclick="view='data';render()" title="${esc(maskEmail(u.email))}"><span style="color:${col}">●</span> ${txt}</button>`;
+}
+
+function setStatus(st){
+  window.cloudStatus = st;
+  drawSyncBar();
+  if(view === "data") render();
+}
+
+function buildPayload(){
+  const raw = JSON.parse(JSON.stringify({
+    eq: Array.isArray(db.eq) ? db.eq : [],
+    jobs: Array.isArray(db.jobs) ? db.jobs : [],
+    quotes: Array.isArray(db.quotes) ? db.quotes : [],
+    company: (db.company && typeof db.company === "object") ? db.company : {name:"5th Season Production House",address:"",taxId:"",phone:"",email:"",bank:"",signer:""},
+    updatedAt: Date.now()
+  }));
+  return raw;
+}
+
+function hasLocalWork(){
+  const c = db.company || {};
+  return (db.jobs && db.jobs.length > 0) || (db.quotes && db.quotes.length > 0) || !!(c.sigData || c.phone || c.address || c.bank || c.signer);
+}
+
+async function pushNow(){
+  if(pushTimer){ clearTimeout(pushTimer); pushTimer = null; }
+  const u = window.cloudUser;
+  if(!u) return;
+  setStatus("saving");
+  try{
+    const payload = buildPayload();
+    lastWriteAt = payload.updatedAt;
+    await setDoc(doc(fs, "users", u.uid, "planner", "state"), payload);
+    localStorage.setItem(INIT_FLAG, u.uid);
+    setStatus("synced");
+  }catch(err){
+    console.error("Cloud push error:", err);
+    setStatus("error");
+  }
+}
+
+window.scheduleCloudPush = () => {
+  if(!window.cloudUser) return;
+  setStatus("saving");
+  if(pushTimer) clearTimeout(pushTimer);
+  pushTimer = setTimeout(pushNow, 500);
+};
+
+window.forceCloudPush = async () => {
+  await pushNow();
+  if(window.cloudStatus === "synced") alert("อัปโหลดข้อมูลขึ้นคลาวด์เรียบร้อยแล้ว");
+};
+
+window.cloudLogin = async () => {
+  try{
+    const remember = localStorage.getItem("5thseason_remember") !== "0";
+    await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence);
+    await signInWithPopup(auth, provider);
+  }catch(err){
+    if(err.code === "auth/unauthorized-domain"){
+      alert("โดเมนนี้ยังไม่ได้เปิดอนุญาตใน Firebase Auth:\n• เปิดใช้งานผ่านลิงก์หลัก https://fifth-season-ph-2026.web.app ได้ทันที\n• หรือเพิ่มโดเมน " + location.hostname + " ในหน้า Firebase Console > Authentication > Settings > Authorized domains");
+    }else if(err.code !== "auth/popup-closed-by-user"){
+      alert("เข้าสู่ระบบไม่สำเร็จ: " + (err.message || err.code));
+    }
+  }
+};
+
+window.cloudLogout = async (wipeLocal = false) => {
+  if(wipeLocal && !confirm("ออกจากระบบและล้างข้อมูลที่ค้างในเบราว์เซอร์เครื่องนี้ทั้งหมด?\n(ข้อมูลบนคลาวด์ของคุณจะยังปลอดภัยอยู่ครบ)")) return;
+  if(!wipeLocal && pushTimer) await pushNow();
+  if(pushTimer){ clearTimeout(pushTimer); pushTimer = null; }
+  if(unsub){ unsub(); unsub = null; }
+  await signOut(auth);
+  if(wipeLocal){
+    localStorage.removeItem(KEY);
+    localStorage.removeItem(INIT_FLAG);
+    db = seed();
+    saveLocal();
+    render();
+  }
+};
+
+function applyCloudData(d, forceRender){
+  db = {
+    eq: Array.isArray(d.eq) ? d.eq : seed().eq,
+    jobs: Array.isArray(d.jobs) ? d.jobs : [],
+    quotes: Array.isArray(d.quotes) ? d.quotes : [],
+    company: (d.company && typeof d.company === "object") ? d.company : {name:"5th Season Production House",address:"",taxId:"",phone:"",email:"",bank:"",signer:""}
+  };
+  saveLocal();
+  const ae = document.activeElement;
+  if(forceRender || !ae || !["INPUT","TEXTAREA","SELECT"].includes(ae.tagName)) render();
+}
+
+onAuthStateChanged(auth, async (user) => {
+  if(unsub){ unsub(); unsub = null; }
+  if(!user){
+    window.cloudUser = null;
+    setStatus("idle");
+    return;
+  }
+  window.cloudUser = user;
+  setStatus("connecting");
+  const ref = doc(fs, "users", user.uid, "planner", "state");
+  try{
+    const snap = await getDoc(ref);
+    if(!snap.exists()){
+      await pushNow();
+    }else{
+      const cloudData = snap.data();
+      const alreadySyncedHere = localStorage.getItem(INIT_FLAG) === user.uid;
+      if(!alreadySyncedHere && hasLocalWork()){
+        const useCloud = confirm("พบข้อมูลบนคลาวด์อยู่แล้ว:\n• กด OK (ตกลง) เพื่อดึงข้อมูลจากคลาวด์มาใช้ในเครื่องนี้\n• กด Cancel (ยกเลิก) เพื่อใช้ข้อมูลในเครื่องนี้อัปโหลดทับขึ้นคลาวด์");
+        if(useCloud){
+          applyCloudData(cloudData, true);
+          localStorage.setItem(INIT_FLAG, user.uid);
+          setStatus("synced");
+        }else{
+          await pushNow();
+        }
+      }else{
+        applyCloudData(cloudData, true);
+        localStorage.setItem(INIT_FLAG, user.uid);
+        setStatus("synced");
+      }
+    }
+    unsub = onSnapshot(ref, (s) => {
+      if(!s.exists() || s.metadata.hasPendingWrites) return;
+      const d = s.data();
+      if(d.updatedAt && d.updatedAt === lastWriteAt) return;
+      applyCloudData(d, false);
+      setStatus("synced");
+    }, (err) => {
+      console.error("Snapshot error:", err);
+      setStatus("error");
+    });
+  }catch(err){
+    console.error("Initial sync error:", err);
+    if(err && err.code === "permission-denied"){
+      const badEmail = user.email || "";
+      window.cloudUser = null;
+      await signOut(auth);
+      setStatus("idle");
+      alert("บัญชี " + badEmail + " ไม่ได้รับอนุญาตให้เข้าถึงข้อมูลของ 5th Season Production House");
+      return;
+    }
+    setStatus("error");
+  }
+});
+
+document.addEventListener("visibilitychange", () => {
+  if(document.visibilityState === "hidden" && pushTimer) pushNow();
+});
+
+drawSyncBar();
 </script>
 </body>
 </html>

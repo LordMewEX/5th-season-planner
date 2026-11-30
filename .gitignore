@@ -1,6 +1,11 @@
-# ป้องกันไฟล์ลายเซ็นและไฟล์สำรองข้อมูลหลุดขึ้น GitHub
+# ป้องกันไฟล์ลายเซ็น ไฟล์สำรองข้อมูล และการตั้งค่าหลังบ้านหลุดขึ้น GitHub สาธารณะ
 *signature*
 *ลายเซ็น*
 *backup*.json
+.firebase/
+.firebaserc
+firebase.json
+firestore.rules
+firestore.indexes.json
 .DS_Store
 Thumbs.db
