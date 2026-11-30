@@ -1,0 +1,6 @@
+# ป้องกันไฟล์ลายเซ็นและไฟล์สำรองข้อมูลหลุดขึ้น GitHub
+*signature*
+*ลายเซ็น*
+*backup*.json
+.DS_Store
+Thumbs.db
