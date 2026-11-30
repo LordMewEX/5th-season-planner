@@ -15,11 +15,11 @@
   }
   *{box-sizing:border-box}
   body{margin:0;font-family:'Noto Sans Thai',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px}
-  header{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5;flex-wrap:wrap}
-  .brand{font-weight:700;font-size:18px;letter-spacing:.3px}
+  header{display:flex;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:10;flex-wrap:wrap}
+  .brand{font-weight:700;font-size:17px;letter-spacing:.2px;white-space:nowrap}
   .brand span{color:var(--accent)}
-  nav{display:flex;gap:6px;flex-wrap:wrap}
-  nav button{background:transparent;border:1px solid transparent;color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer;font:inherit}
+  nav{display:flex;gap:4px;flex-wrap:wrap}
+  nav button{background:transparent;border:1px solid transparent;color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px;white-space:nowrap}
   nav button.active{background:var(--panel2);color:var(--text);border-color:var(--line)}
   nav button:hover{color:var(--text)}
   .spacer{flex:1}
@@ -32,7 +32,7 @@
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
   .stat .n{font-size:28px;font-weight:700}
   .stat .l{color:var(--muted);font-size:13px}
-  .btn{background:var(--accent);color:#1a1205;border:none;padding:9px 16px;border-radius:8px;cursor:pointer;font:inherit;font-weight:600}
+  .btn{background:var(--accent);color:#1a1205;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit;font-weight:600;white-space:nowrap}
   .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:500}
   .btn.danger{background:transparent;color:var(--bad);border:1px solid #5a2a28}
   .btn.sm{padding:5px 10px;font-size:13px}
@@ -63,7 +63,7 @@
   .cal .ev.both{border-left-color:var(--accent)}
   .cal .ev.conflict{background:#3a1d1c}
   /* modal */
-  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;z-index:20}
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;z-index:30}
   .modal-bg.show{display:flex}
   .modal{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);width:100%;max-width:720px;padding:20px}
   label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
@@ -87,10 +87,10 @@
   .qitems .n{width:80px;text-align:right}
   .qitems .amt{text-align:right;white-space:nowrap;padding-top:10px;font-variant-numeric:tabular-nums}
   .qprev{background:#5b606b;border-radius:var(--radius);padding:24px;overflow:auto;display:flex;justify-content:center}
-  .qtool{position:sticky;top:62px;z-index:4;background:var(--bg);padding:10px 0}
+  .qtool{background:var(--bg);padding:8px 0 12px;border-bottom:1px solid var(--line);margin-bottom:14px}
   .tot{display:grid;grid-template-columns:1fr auto;gap:4px 18px;font-size:14px;max-width:340px;margin-left:auto}
   .tot .b{font-weight:700;font-size:16px;color:var(--accent)}
-  .chk{display:flex;gap:8px;align-items:center;color:var(--text);font-size:14px;margin:8px 0}
+  .chk{display:flex;gap:8px;align-items:center;color:var(--text);font-size:14px;margin:8px 0;cursor:pointer}
   .chk input{width:auto}
   /* sound cue sheet */
   .cuewrap{overflow-x:auto}
@@ -111,20 +111,20 @@
 </style>
 </head>
 <body>
-<header>
+<header id="topHeader">
   <div class="brand"><span>5th Season</span> Production House</div>
   <nav id="nav">
-    <button data-view="dash" class="active">ภาพรวม</button>
-    <button data-view="cal">ปฏิทิน</button>
-    <button data-view="jobs">งาน</button>
-    <button data-view="eq">อุปกรณ์</button>
-    <button data-view="sound">Sound Design</button>
-    <button data-view="quote">ใบเสนอราคา</button>
-    <button data-view="data">ซิงก์ & สำรอง</button>
+    <button type="button" data-view="dash" class="active">ภาพรวม</button>
+    <button type="button" data-view="cal">ปฏิทิน</button>
+    <button type="button" data-view="jobs">งาน</button>
+    <button type="button" data-view="eq">อุปกรณ์</button>
+    <button type="button" data-view="sound">Sound Design</button>
+    <button type="button" data-view="quote">ใบเสนอราคา</button>
+    <button type="button" data-view="data">ซิงก์ & สำรอง</button>
   </nav>
   <div class="spacer"></div>
   <div id="syncBar" class="row" style="gap:6px"></div>
-  <button class="btn" onclick="openJob()">+ เพิ่มงาน</button>
+  <button type="button" class="btn sm" onclick="openJob()">+ เพิ่มงาน</button>
 </header>
 <main id="app"></main>
 
@@ -134,8 +134,9 @@
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script src="assets/logo.js"></script>
 <script>
-/* ================= DATA ================= */
+/* ================= DATA & NORMALIZATION ================= */
 const KEY='5thseason_planner_v1';
+const TS_KEY='5thseason_updated_at_v1';
 const TYPES={video:'ถ่ายวิดีโอ',sound:'Sound Design',both:'ถ่าย + เสียง'};
 const STATUS={plan:'วางแผน',confirm:'ยืนยันแล้ว',shoot:'กำลังทำ',post:'Post / แก้งาน',done:'ส่งงานแล้ว',cancel:'ยกเลิก'};
 const EQCAT=['ไฟ','เสียง','ขาตั้ง','กล้อง','อื่นๆ'];
@@ -154,7 +155,14 @@ const TEMPLATES={
 };
 TEMPLATES.both=[...TEMPLATES.video.slice(0,6),['Production','อัด VO / Foley เพิ่ม'],...TEMPLATES.video.slice(6,8),...TEMPLATES.sound.slice(4,8),...TEMPLATES.video.slice(9)];
 
+const DEF_TERMS=`1. ชำระมัดจำ 50% เมื่อยืนยันงาน ส่วนที่เหลือชำระก่อนส่งไฟล์งานจริง
+2. ราคารวมการแก้ไขงาน 2 ครั้ง การแก้ไขเพิ่มเติมคิดค่าบริการตามที่ตกลง
+3. ส่งร่างแรกภายใน 7 วันทำการ หลังได้รับข้อมูลครบถ้วน
+4. ไม่รวมค่าลิขสิทธิ์เพลง / เสียงที่ต้องซื้อเพิ่ม (ถ้ามี)`;
+
 const uid=()=>Math.random().toString(36).slice(2,10);
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function defCompany(){return {name:'5th Season Production House',address:'',taxId:'',phone:'',email:'',bank:'',signer:''}}
 function seed(){
   const eq=[
     ['ไฟ LED 15W #1','ไฟ'],['ไฟ LED 15W #2','ไฟ'],['ไฟ LED 30W','ไฟ'],
@@ -162,28 +170,99 @@ function seed(){
     ['ขาตั้งไมค์','ขาตั้ง'],['ขาไมค์บูม','ขาตั้ง'],['ขาตั้งกล้อง','ขาตั้ง'],['ขาตั้งไฟเล็ก #1','ขาตั้ง'],['ขาตั้งไฟเล็ก #2','ขาตั้ง'],
     ['กระเป๋าเป้ใส่อุปกรณ์','อื่นๆ']
   ].map(([name,cat])=>({id:uid(),name,cat,status:'ok',note:''}));
-  return {eq,jobs:[]};
+  return {eq,jobs:[],quotes:[],company:defCompany()};
 }
+function normQuote(q,company){
+  if(!q||typeof q!=='object')return null;
+  const co=company||db?.company||{};
+  q.id=String(q.id||uid());
+  q.no=String(q.no??'');
+  q.date=String(q.date||todayStr());
+  q.validDays=(q.validDays===undefined||q.validDays===null)?30:(+q.validDays||0);
+  q.status=['draft','sent','won','lost'].includes(q.status)?q.status:'draft';
+  q.project=String(q.project??'');
+  if(q.useSign===undefined)q.useSign=true;else q.useSign=!!q.useSign;
+  if(q.signer===undefined)q.signer=String(co.signer||'');else q.signer=String(q.signer);
+  if(q.signDate===undefined)q.signDate=q.date||todayStr();else q.signDate=String(q.signDate);
+  const cl=(q.client&&typeof q.client==='object')?q.client:{};
+  q.client={name:String(cl.name??''),address:String(cl.address??''),taxId:String(cl.taxId??''),contact:String(cl.contact??''),phone:String(cl.phone??''),email:String(cl.email??'')};
+  q.items=Array.isArray(q.items)&&q.items.length?q.items.map(it=>({
+    id:String(it?.id||uid()),desc:String(it?.desc??''),detail:String(it?.detail??''),
+    qty:+it?.qty||0,unit:String(it?.unit??'งาน'),price:+it?.price||0
+  })):[{id:uid(),desc:'',detail:'',qty:1,unit:'งาน',price:0}];
+  q.discount=+q.discount||0;
+  q.discountType=q.discountType==='pct'?'pct':'amt';
+  q.vat=!!q.vat;
+  q.wht=!!q.wht;
+  q.whtRate=(q.whtRate===undefined||q.whtRate===null)?3:(+q.whtRate||0);
+  q.terms=String(q.terms??DEF_TERMS);
+  q.note=String(q.note??'');
+  return q;
+}
+function normJob(j){
+  if(!j||typeof j!=='object')return null;
+  delete j.isNew;
+  j.id=String(j.id||uid());
+  j.title=String(j.title??'');
+  j.client=String(j.client??'');
+  j.type=['video','sound','both'].includes(j.type)?j.type:'video';
+  j.date=String(j.date||todayStr());
+  j.start=String(j.start??'');
+  j.end=String(j.end??'');
+  j.deadline=String(j.deadline??'');
+  j.location=String(j.location??'');
+  j.status=STATUS[j.status]?j.status:'plan';
+  j.equipment=Array.isArray(j.equipment)?j.equipment.map(String):[];
+  j.tasks=Array.isArray(j.tasks)?j.tasks.map(t=>({stage:String(t?.stage||'อื่นๆ'),text:String(t?.text||''),done:!!t?.done})):[];
+  j.notes=String(j.notes??'');
+  if(Array.isArray(j.cues))j.cues=j.cues.map(c=>({
+    id:String(c?.id||uid()),tcIn:String(c?.tcIn??''),tcOut:String(c?.tcOut??''),
+    scene:String(c?.scene??''),cat:String(c?.cat||'SFX'),desc:String(c?.desc??''),
+    license:String(c?.license||'ทำเอง / อัดเอง'),status:String(c?.status||'รอทำ'),note:String(c?.note??'')
+  }));
+  if(j.smeta&&typeof j.smeta==='object')j.smeta=Object.assign(defMeta(),j.smeta);
+  return j;
+}
+function normDB(raw){
+  const s=seed();
+  if(!raw||typeof raw!=='object')return s;
+  const co=Object.assign(defCompany(),(raw.company&&typeof raw.company==='object')?raw.company:{});
+  const eq=Array.isArray(raw.eq)?raw.eq.filter(x=>x&&typeof x==='object').map(e=>({
+    id:String(e.id||uid()),name:String(e.name||''),cat:EQCAT.includes(e.cat)?e.cat:'อื่นๆ',
+    status:['ok','repair','lost'].includes(e.status)?e.status:'ok',note:String(e.note||'')
+  })):s.eq;
+  const jobs=Array.isArray(raw.jobs)?raw.jobs.map(normJob).filter(Boolean):[];
+  const quotes=Array.isArray(raw.quotes)?raw.quotes.map(q=>normQuote(q,co)).filter(Boolean):[];
+  return {eq,jobs,quotes,company:co};
+}
+
 let db;
-try{db=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){db=seed()}
+try{db=normDB(JSON.parse(localStorage.getItem(KEY)))}catch(e){db=seed()}
+window.localUpdatedAt=Number(localStorage.getItem(TS_KEY)||0);
+window.localDirty=false;
 const saveLocal=()=>localStorage.setItem(KEY,JSON.stringify(db));
-const save=()=>{saveLocal();if(window.scheduleCloudPush)window.scheduleCloudPush()};
+const save=()=>{
+  const now=Date.now();
+  window.localUpdatedAt=now<=window.localUpdatedAt?window.localUpdatedAt+1:now;
+  window.localDirty=true;
+  localStorage.setItem(TS_KEY,String(window.localUpdatedAt));
+  saveLocal();
+  if(window.scheduleCloudPush)window.scheduleCloudPush();
+};
 saveLocal();
 
 /* ================= HELPERS ================= */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const fmtDate=s=>s?new Date(s+'T00:00').toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'2-digit'}):'-';
 const eqName=id=>(db.eq.find(e=>e.id===id)||{name:'(ลบแล้ว)'}).name;
-const toMin=t=>{if(!t)return null;const[h,m]=t.split(':').map(Number);return h*60+m};
+const toMin=t=>{if(!t)return null;const[h,m]=t.split(':').map(Number);return(isNaN(h)||isNaN(m))?null:h*60+m};
 function overlap(a,b){
-  if(a.date!==b.date)return false;
+  if(!a.date||!b.date||a.date!==b.date)return false;
   const as=toMin(a.start)??0,ae=toMin(a.end)??1440,bs=toMin(b.start)??0,be=toMin(b.end)??1440;
   return as<be&&bs<ae;
 }
 const active=j=>j.status!=='cancel'&&j.status!=='done';
-// returns list of {eqId, jobA, jobB}
 function conflicts(){
   const out=[];const js=db.jobs.filter(active);
   for(let i=0;i<js.length;i++)for(let k=i+1;k<js.length;k++){
@@ -193,15 +272,16 @@ function conflicts(){
   return out;
 }
 const jobHasConflict=(id)=>conflicts().some(c=>c.a.id===id||c.b.id===id);
-const progress=j=>j.tasks.length?Math.round(j.tasks.filter(t=>t.done).length/j.tasks.length*100):0;
-const tagType=t=>`<span class="tag ${t}">${TYPES[t]}</span>`;
-const tagStatus=s=>`<span class="tag ${s==='done'?'ok':s==='cancel'?'bad':''}">${STATUS[s]}</span>`;
+const progress=j=>j.tasks&&j.tasks.length?Math.round(j.tasks.filter(t=>t.done).length/j.tasks.length*100):0;
+const tagType=t=>`<span class="tag ${t}">${TYPES[t]||t}</span>`;
+const tagStatus=s=>`<span class="tag ${s==='done'?'ok':s==='cancel'?'bad':''}">${STATUS[s]||s}</span>`;
 
 /* ================= VIEWS ================= */
 let view='dash',calMonth=new Date();calMonth.setDate(1);
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
 
 function render(){
+  db=normDB(db);
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
   $('#app').innerHTML=({dash:vDash,cal:vCal,jobs:vJobs,eq:vEq,sound:vSound,quote:vQuote,data:vData})[view]();
 }
@@ -219,20 +299,19 @@ function vDash(){
     <div class="card stat"><div class="n">${upcoming.length}</div><div class="l">งานที่กำลังจะมา</div></div>
     <div class="card stat"><div class="n">${todayJobs.length}</div><div class="l">งานวันนี้</div></div>
     <div class="card stat"><div class="n" style="color:${cf.length?'var(--bad)':'inherit'}">${cf.length}</div><div class="l">อุปกรณ์จองชนกัน</div></div>
-    <div class="card stat"><div class="n">${db.eq.length-busyToday.size-broken.length}/${db.eq.length}</div><div class="l">อุปกรณ์ว่างวันนี้</div></div>
+    <div class="card stat"><div class="n">${Math.max(0,db.eq.length-busyToday.size-broken.length)}/${db.eq.length}</div><div class="l">อุปกรณ์ว่างวันนี้</div></div>
   </div>
   ${cf.map(c=>`<div class="alert">⚠ <b>${esc(eqName(c.eqId))}</b> ถูกจองซ้อนใน "${esc(c.a.title)}" และ "${esc(c.b.title)}" (${fmtDate(c.a.date)})</div>`).join('')}
   ${overdue.map(j=>`<div class="alert">⏰ "${esc(j.title)}" เลยกำหนดส่ง ${fmtDate(j.deadline)} แล้ว (เสร็จ ${progress(j)}%)</div>`).join('')}
   ${broken.length?`<div class="alert">🔧 อุปกรณ์ไม่พร้อมใช้: ${broken.map(e=>esc(e.name)).join(', ')}</div>`:''}
   <div class="grid g2">
-    <div class="card"><h3>งานที่กำลังจะมา</h3>
-      ${upcoming.length?upcoming.slice(0,8).map(jobRow).join(''):'<div class="empty">ยังไม่มีงาน — กด "+ เพิ่มงาน" ด้านบน</div>'}
+    <div class="card"><div class="row between" style="margin-bottom:8px"><h3 style="margin:0">งานที่กำลังจะมา</h3><button type="button" class="btn ghost sm" onclick="openJob()">+ เพิ่มงาน</button></div>
+      ${upcoming.length?upcoming.slice(0,8).map(jobRow).join(''):'<div class="empty">ยังไม่มีงาน — กด "+ เพิ่มงาน"</div>'}
     </div>
-    <div class="card"><h3>กำหนดส่งงาน (Deadline)</h3>
-      ${(()=>{const d=db.jobs.filter(j=>active(j)&&j.deadline).sort((a,b)=>a.deadline.localeCompare(b.deadline));
-        return d.length?d.slice(0,8).map(j=>`<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer" onclick="openJob('${j.id}')">
-          <div>${esc(j.title)}<div class="progress" style="width:140px"><div style="width:${progress(j)}%"></div></div></div>
-          <span class="tag ${j.deadline<t?'bad':''}">${fmtDate(j.deadline)}</span></div>`).join(''):'<div class="empty">ไม่มีงานที่ตั้ง Deadline</div>'})()}
+    <div class="card"><div class="row between" style="margin-bottom:8px"><h3 style="margin:0">ใบเสนอราคาล่าสุด</h3><button type="button" class="btn ghost sm" onclick="view='quote';createQuote()">+ สร้างใบเสนอราคา</button></div>
+      ${db.quotes.length?[...db.quotes].sort((a,b)=>String(b.no).localeCompare(String(a.no))).slice(0,6).map(q=>`<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer" onclick="view='quote';quoteId='${q.id}';render()">
+        <div><b>${esc(q.no)}</b> · ${esc(q.client.name||'ไม่ระบุลูกค้า')}<div class="muted" style="font-size:12.5px">${esc(q.project||'-')}</div></div>
+        <span class="tag ${q.status==='won'?'ok':q.status==='lost'?'bad':q.status==='sent'?'warn':''}">${money(qCalc(q).grand)}</span></div>`).join(''):'<div class="empty">ยังไม่มีใบเสนอราคา</div>'}
     </div>
   </div>`;
 }
@@ -259,7 +338,7 @@ function vCal(){
   }
   return `<div class="row between" style="margin-bottom:14px">
     <h2 style="margin:0">${calMonth.toLocaleDateString('th-TH',{month:'long',year:'numeric'})}</h2>
-    <div class="row"><button class="btn ghost sm" onclick="calMove(-1)">‹ ก่อนหน้า</button><button class="btn ghost sm" onclick="calMove(0)">เดือนนี้</button><button class="btn ghost sm" onclick="calMove(1)">ถัดไป ›</button></div>
+    <div class="row"><button type="button" class="btn ghost sm" onclick="calMove(-1)">‹ ก่อนหน้า</button><button type="button" class="btn ghost sm" onclick="calMove(0)">เดือนนี้</button><button type="button" class="btn ghost sm" onclick="calMove(1)">ถัดไป ›</button></div>
   </div>
   <div class="row muted" style="font-size:13px;margin-bottom:10px;gap:16px">
     <span>▍<span style="color:var(--accent2)">ถ่ายวิดีโอ</span></span><span>▍<span style="color:#c792ea">Sound Design</span></span><span>▍<span style="color:var(--accent)">ถ่าย+เสียง</span></span><span>📌 วันส่งงาน</span><span>คลิกวันว่างเพื่อเพิ่มงาน</span>
@@ -272,56 +351,56 @@ let jobFilter='active';
 function vJobs(){
   const list=db.jobs.filter(j=>jobFilter==='all'||(jobFilter==='active'?active(j):j.status===jobFilter)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   return `<div class="row between" style="margin-bottom:14px"><h2 style="margin:0">งานทั้งหมด</h2>
-    <select style="width:auto" onchange="jobFilter=this.value;render()">
+    <div class="row"><select style="width:auto" onchange="jobFilter=this.value;render()">
       <option value="active" ${jobFilter==='active'?'selected':''}>งานที่ยังไม่เสร็จ</option>
       <option value="all" ${jobFilter==='all'?'selected':''}>ทั้งหมด</option>
       ${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${jobFilter===k?'selected':''}>${v}</option>`).join('')}
-    </select></div>
+    </select><button type="button" class="btn sm" onclick="openJob()">+ เพิ่มงาน</button></div></div>
   <div class="card">${list.length?`<table><tr><th>งาน</th><th>ประเภท</th><th>วันทำงาน</th><th>ส่งงาน</th><th>ความคืบหน้า</th><th>สถานะ</th></tr>
     ${list.map(j=>`<tr style="cursor:pointer" onclick="openJob('${j.id}')">
       <td><b>${esc(j.title)}</b> ${jobHasConflict(j.id)?'<span class="tag bad">ชน</span>':''}<div class="muted" style="font-size:13px">${esc(j.client||'')}</div></td>
       <td>${tagType(j.type)}</td><td>${fmtDate(j.date)}<div class="muted" style="font-size:13px">${j.start||''}${j.end?'–'+j.end:''}</div></td>
       <td>${fmtDate(j.deadline)}</td>
       <td style="min-width:110px">${progress(j)}%<div class="progress"><div style="width:${progress(j)}%"></div></div></td>
-      <td>${tagStatus(j.status)}</td></tr>`).join('')}</table>`:'<div class="empty">ไม่มีงานในหมวดนี้</div>'}</div>`;
+      <td>${tagStatus(j.status)}</td></tr>`).join('')}</table>`:'<div class="empty">ไม่มีงานในหมวดนี้ — กด "+ เพิ่มงาน" เพื่อเริ่มต้น</div>'}</div>`;
 }
 
 function vEq(){
   const t=todayStr();
   const usage=id=>db.jobs.filter(j=>active(j)&&j.date>=t&&j.equipment.includes(id)).sort((a,b)=>a.date.localeCompare(b.date));
-  return `<div class="row between" style="margin-bottom:14px"><h2 style="margin:0">อุปกรณ์ (${db.eq.length} ชิ้น)</h2><button class="btn" onclick="openEq()">+ เพิ่มอุปกรณ์</button></div>
+  return `<div class="row between" style="margin-bottom:14px"><h2 style="margin:0">อุปกรณ์ (${db.eq.length} ชิ้น)</h2><button type="button" class="btn" onclick="openEq()">+ เพิ่มอุปกรณ์</button></div>
   ${EQCAT.map(cat=>{const items=db.eq.filter(e=>e.cat===cat);if(!items.length)return'';
     return `<div class="card" style="margin-bottom:14px"><h3>${cat}</h3><table><tr><th>ชื่อ</th><th>สถานะ</th><th>คิวที่จองไว้</th><th>หมายเหตุ</th><th></th></tr>
     ${items.map(e=>{const u=usage(e.id);return `<tr><td>${esc(e.name)}</td>
       <td>${e.status==='ok'?'<span class="tag ok">พร้อมใช้</span>':e.status==='repair'?'<span class="tag warn">ซ่อม/มีปัญหา</span>':'<span class="tag bad">หาย/เสีย</span>'}</td>
       <td>${u.length?u.slice(0,3).map(j=>`<div style="font-size:13px">${fmtDate(j.date)} · ${esc(j.title)}</div>`).join('')+(u.length>3?`<div class="muted" style="font-size:12px">+${u.length-3} งาน</div>`:''):'<span class="muted">ว่าง</span>'}</td>
       <td class="muted" style="font-size:13px">${esc(e.note)}</td>
-      <td><button class="btn ghost sm" onclick="openEq('${e.id}')">แก้ไข</button></td></tr>`}).join('')}</table></div>`}).join('')}
+      <td><button type="button" class="btn ghost sm" onclick="openEq('${e.id}')">แก้ไข</button></td></tr>`}).join('')}</table></div>`}).join('')}
   ${!db.eq.some(e=>e.cat==='กล้อง')?`<div class="card muted" style="font-size:14px">หมายเหตุ: ยังไม่มีกล้องในรายการ ถ้าใช้มือถือหรือยืมกล้องมาถ่าย แนะนำให้เพิ่มเป็นอุปกรณ์ด้วย จะได้เช็คคิวชนได้ครบ</div>`:''}`;
 }
 
 const maskEmail=e=>{if(!e||!e.includes('@'))return '';const[l,d]=e.split('@');return(l.length<=2?l[0]+'*':l.slice(0,2)+'***')+'@'+d};
 function vData(){
-  const u=window.cloudUser||null,st=window.cloudStatus||'idle';
+  const u=window.cloudUser||null,st=window.cloudStatus||'idle',errMsg=window.cloudErrorMsg||'';
   const stLabel={idle:'ยังไม่ได้ล็อกอิน (บันทึกเฉพาะในเครื่องนี้)',connecting:'กำลังเชื่อมต่อคลาวด์...',synced:'ซิงก์ข้อมูลกับคลาวด์เรียบร้อย (เข้ารหัส HTTPS & ล็อกเฉพาะเจ้าของ)',saving:'กำลังบันทึกขึ้นคลาวด์...',error:'ซิงก์คลาวด์ขัดข้อง (บันทึกไว้ในเครื่องแล้ว)'}[st]||'';
   const rem=localStorage.getItem('5thseason_remember')!=='0';
   return `<h2>ซิงก์ออนไลน์ & สำรองข้อมูล</h2>
   <div class="card" style="max-width:680px;margin-bottom:16px">
     <h3>☁ ซิงก์ข้ามคอม & โทรศัพท์อัตโนมัติ (Firebase Cloud)</h3>
     <p class="muted" style="margin-top:4px">ระบบขอสิทธิ์แค่ยืนยันตัวตน (ไม่สามารถอ่านอีเมลหรือไฟล์ใดๆ ในบัญชี Google ของคุณได้) และฐานข้อมูลล็อกให้เฉพาะบัญชีเจ้าของเท่านั้น</p>
-    <div style="margin:12px 0;font-size:14px">สถานะ: <b style="color:${st==='synced'?'var(--ok)':st==='error'?'var(--bad)':'var(--accent)'}">${esc(stLabel)}</b>${u?`<div class="muted" style="font-size:13px;margin-top:4px">บัญชีที่เชื่อมต่อ: ${esc(maskEmail(u.email))} (ซ่อนอีเมลเต็มเพื่อความเป็นส่วนตัว)</div>`:''}</div>
+    <div style="margin:12px 0;font-size:14px">สถานะ: <b style="color:${st==='synced'?'var(--ok)':st==='error'?'var(--bad)':'var(--accent)'}">${esc(stLabel)}</b>${u?`<div class="muted" style="font-size:13px;margin-top:4px">บัญชีที่เชื่อมต่อ: ${esc(maskEmail(u.email))} (ซ่อนอีเมลเต็มเพื่อความเป็นส่วนตัว)</div>`:''}${st==='error'&&errMsg?`<div class="alert" style="margin-top:8px">${esc(errMsg)}</div>`:''}</div>
     ${!u?`<label class="chk" style="margin-bottom:12px"><input type="checkbox" ${rem?'checked':''} onchange="localStorage.setItem('5thseason_remember',this.checked?'1':'0')"> จำการล็อกอินในเครื่องส่วนตัวนี้ <span class="muted" style="font-size:12px">(ถ้าใช้เครื่องคนอื่น ให้ติ๊กออก ระบบจะล็อกเอาต์ทันทีที่ปิดแท็บ)</span></label>`:''}
     <div class="row">
-      ${u?`<button class="btn ghost" onclick="window.forceCloudPush&&window.forceCloudPush()">อัปโหลดข้อมูลขึ้นคลาวด์ทันที</button><button class="btn ghost" onclick="window.cloudLogout&&window.cloudLogout(false)">ออกจากระบบ</button><button class="btn danger" onclick="window.cloudLogout&&window.cloudLogout(true)">ออกจากระบบ & ล้างข้อมูลในเครื่องนี้</button>`
-         :`<button class="btn" onclick="window.cloudLogin&&window.cloudLogin()">ล็อกอินด้วย Google เพื่อซิงก์ข้อมูล</button>`}
+      ${u?`<button type="button" class="btn ghost" onclick="window.forceCloudPush&&window.forceCloudPush()">อัปโหลดข้อมูลขึ้นคลาวด์ทันที</button><button type="button" class="btn ghost" onclick="window.cloudLogout&&window.cloudLogout(false)">ออกจากระบบ</button><button type="button" class="btn danger" onclick="window.cloudLogout&&window.cloudLogout(true)">ออกจากระบบ & ล้างข้อมูลในเครื่องนี้</button>`
+         :`<button type="button" class="btn" onclick="window.cloudLogin&&window.cloudLogin()">ล็อกอินด้วย Google เพื่อซิงก์ข้อมูล</button>`}
     </div>
   </div>
   <div class="card" style="max-width:680px">
     <h3>💾 สำรองข้อมูลเป็นไฟล์ (.json)</h3>
     <p class="muted" style="margin-top:4px">ดาวน์โหลดข้อมูลทั้งหมดเก็บเป็นไฟล์สำรองในเครื่อง หรือนำเข้าจากไฟล์เดิม</p>
-    <div class="row"><button class="btn ghost" onclick="exportData()">Export (.json)</button>
-    <label class="btn ghost" style="margin:0">Import<input type="file" accept=".json" style="display:none" onchange="importData(this)"></label>
-    <button class="btn danger" onclick="if(confirm('ลบข้อมูลทั้งหมดและเริ่มใหม่?')){db=seed();save();render()}">รีเซ็ตทั้งหมด</button></div>
+    <div class="row"><button type="button" class="btn ghost" onclick="exportData()">Export (.json)</button>
+    <label class="btn ghost" style="margin:0;cursor:pointer">Import<input type="file" accept=".json" style="display:none" onchange="importData(this)"></label>
+    <button type="button" class="btn danger" onclick="if(confirm('ลบข้อมูลทั้งหมดและเริ่มใหม่?')){db=seed();quoteId=null;soundJobId=null;save();render()}">รีเซ็ตทั้งหมด</button></div>
   </div>`;
 }
 function exportData(){
@@ -330,7 +409,8 @@ function exportData(){
 }
 function importData(inp){
   const f=inp.files[0];if(!f)return;const r=new FileReader();
-  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.eq||!d.jobs)throw 0;db=d;save();render();alert('นำเข้าเรียบร้อย')}catch(e){alert('ไฟล์ไม่ถูกต้อง')}};r.readAsText(f);
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||typeof d!=='object'||(!d.eq&&!d.jobs&&!d.quotes))throw 0;db=normDB(d);quoteId=null;soundJobId=null;save();render();alert('นำเข้าเรียบร้อย')}catch(e){alert('ไฟล์ไม่ถูกต้อง')}};
+  r.readAsText(f);inp.value='';
 }
 
 /* ================= SOUND DESIGN CUE SHEET ================= */
@@ -339,7 +419,6 @@ const CUESTAT=['รอทำ','กำลังทำ','รอลูกค้า�
 const LICENSE=['ทำเอง / อัดเอง','Royalty-free (มีใบอนุญาต)','ลูกค้าจัดหา','ต้องซื้อลิขสิทธิ์','ยังไม่ระบุ'];
 let soundJobId=null;
 function defMeta(){return {version:'v1',fps:25,format:'WAV 48kHz / 24-bit',loudness:'-14 LUFS (Online)',deliver:''}}
-// "HH:MM:SS:FF" | "HH:MM:SS" | "MM:SS" | "SS" -> seconds, null if invalid, '' if empty
 function parseTC(s,fps){
   s=String(s||'').trim();if(!s)return '';
   if(!/^\d{1,2}(:\d{1,2}){0,3}$/.test(s))return null;
@@ -354,28 +433,35 @@ function curSoundJob(){
   const jobs=db.jobs.filter(j=>j.status!=='cancel');
   let j=jobs.find(x=>x.id===soundJobId);
   if(!j)j=jobs.filter(x=>x.type!=='video').sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0]||jobs[0];
-  if(j){soundJobId=j.id;j.cues=j.cues||[];j.smeta=Object.assign(defMeta(),j.smeta||{})}
+  if(j){soundJobId=j.id;j.cues=Array.isArray(j.cues)?j.cues:[];j.smeta=Object.assign(defMeta(),j.smeta||{})}
   return j;
+}
+function quickSoundJob(){
+  const title=prompt('ชื่อโปรเจกต์ Sound Design ใหม่:','โปรเจกต์ Sound Design');
+  if(!title||!title.trim())return;
+  const j=normJob({id:uid(),title:title.trim(),client:'',type:'sound',date:todayStr(),start:'09:00',end:'17:00',deadline:'',location:'',status:'plan',equipment:[],tasks:TEMPLATES.sound.map(([stage,text])=>({stage,text,done:false})),notes:'',cues:[],smeta:defMeta()});
+  db.jobs.push(j);soundJobId=j.id;save();render();
 }
 function vSound(){
   const j=curSoundJob();
-  if(!j)return `<h2>Sound Design — Cue Sheet</h2><div class="card empty">ต้องมีงานก่อน กด "+ เพิ่มงาน" แล้วเลือกประเภท Sound Design</div>`;
+  if(!j)return `<div class="row between" style="margin-bottom:14px"><h2 style="margin:0">Sound Design — Cue Sheet</h2><button type="button" class="btn" onclick="quickSoundJob()">+ สร้างโปรเจกต์ Sound Design</button></div>
+  <div class="card empty"><div style="margin-bottom:12px">ยังไม่มีโปรเจกต์ในระบบ กดปุ่มด้านล่างเพื่อสร้างตารางคิวเสียงได้ทันที</div><button type="button" class="btn" onclick="quickSoundJob()">+ สร้างโปรเจกต์ Sound Design ใหม่</button></div>`;
   const m=j.smeta,jobs=db.jobs.filter(x=>x.status!=='cancel').sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   const opt=(arr,v)=>arr.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('');
   return `<div class="row between" style="margin-bottom:14px"><h2 style="margin:0">Sound Design — Cue Sheet</h2>
-    <div class="row"><button class="btn ghost" onclick="exportCueCSV()">CSV</button><button class="btn ghost" onclick="exportCuePNG()">🖼 รูปภาพ (.png)</button><button class="btn ghost" onclick="exportCuePDF()">📄 PDF</button><button class="btn" onclick="exportCueXLSX()">⬇ Excel (.xlsx)</button></div></div>
+    <div class="row"><button type="button" class="btn ghost sm" onclick="quickSoundJob()">+ โปรเจกต์เสียงใหม่</button><button type="button" class="btn ghost" onclick="exportCueCSV()">CSV</button><button type="button" class="btn ghost" onclick="exportCuePNG()">🖼 รูปภาพ (.png)</button><button type="button" class="btn ghost" onclick="exportCuePDF()">📄 PDF</button><button type="button" class="btn" onclick="exportCueXLSX()">⬇ Excel (.xlsx)</button></div></div>
   <div class="card" style="margin-bottom:14px">
     <div class="f3"><div><label>งาน</label><select onchange="soundJobId=this.value;render()">${jobs.map(x=>`<option value="${x.id}" ${x.id===j.id?'selected':''}>${esc(x.title)} (${TYPES[x.type]})</option>`).join('')}</select></div>
-      <div><label>ลูกค้า</label><input value="${esc(j.client)}" class="sm" data-f="client" placeholder="ชื่อลูกค้า"></div>
-      <div class="f2"><div><label>เวอร์ชัน</label><input value="${esc(m.version)}" class="sm" data-f="version"></div>
-      <div><label>Frame rate</label><select class="sm" data-f="fps">${[24,25,30].map(f=>`<option ${+m.fps===f?'selected':''}>${f}</option>`).join('')}</select></div></div></div>
-    <div class="f3"><div><label>ไฟล์ส่งมอบ</label><input value="${esc(m.format)}" class="sm" data-f="format"></div>
-      <div><label>Loudness เป้าหมาย</label><input value="${esc(m.loudness)}" class="sm" data-f="loudness" placeholder="เช่น -14 LUFS / -24 LKFS (TV)"></div>
-      <div><label>สิ่งที่ส่ง</label><input value="${esc(m.deliver)}" class="sm" data-f="deliver" placeholder="เช่น Full mix + Stems (DX/MX/FX)"></div></div>
+      <div><label>ลูกค้า</label><input value="${esc(j.client)}" class="smeta-in" data-f="client" placeholder="ชื่อลูกค้า"></div>
+      <div class="f2"><div><label>เวอร์ชัน</label><input value="${esc(m.version)}" class="smeta-in" data-f="version"></div>
+      <div><label>Frame rate</label><select class="smeta-in" data-f="fps">${[24,25,30].map(f=>`<option ${+m.fps===f?'selected':''}>${f}</option>`).join('')}</select></div></div></div>
+    <div class="f3"><div><label>ไฟล์ส่งมอบ</label><input value="${esc(m.format)}" class="smeta-in" data-f="format"></div>
+      <div><label>Loudness เป้าหมาย</label><input value="${esc(m.loudness)}" class="smeta-in" data-f="loudness" placeholder="เช่น -14 LUFS / -24 LKFS (TV)"></div>
+      <div><label>สิ่งที่ส่ง</label><input value="${esc(m.deliver)}" class="smeta-in" data-f="deliver" placeholder="เช่น Full mix + Stems (DX/MX/FX)"></div></div>
   </div>
   <div class="card" style="margin-bottom:14px">
     <div class="row between" style="margin-bottom:8px"><h3 style="margin:0">รายการคิว (${j.cues.length})</h3>
-      <div class="row"><button class="btn ghost sm" onclick="sortCues()">เรียงตาม TC In</button><button class="btn sm" onclick="addCue()">+ เพิ่มคิว</button></div></div>
+      <div class="row"><button type="button" class="btn ghost sm" onclick="sortCues()">เรียงตาม TC In</button><button type="button" class="btn sm" onclick="addCue()">+ เพิ่มคิว</button></div></div>
     <div class="muted" style="font-size:12.5px;margin-bottom:6px">Timecode พิมพ์ได้ทั้ง HH:MM:SS:FF, HH:MM:SS หรือ MM:SS — ช่องแดง = รูปแบบผิด</div>
     <div class="cuewrap"><table class="cue"><tr><th>#</th><th>TC In</th><th>TC Out</th><th>ยาว</th><th>ฉาก / ช่วง</th><th>ประเภท</th><th style="min-width:220px">รายละเอียดเสียง</th><th>แหล่งที่มา / ลิขสิทธิ์</th><th>สถานะ</th><th style="min-width:150px">หมายเหตุ</th><th></th></tr>
     ${j.cues.length?j.cues.map((c,i)=>{const bi=parseTC(c.tcIn,m.fps)===null,bo=parseTC(c.tcOut,m.fps)===null;return `<tr>
@@ -406,27 +492,31 @@ function cueSummaryHTML(j){
   <table><tr><th>สถานะ</th><th>จำนวน</th></tr>${s.bySt.map(x=>`<tr><td>${x.name}</td><td>${x.n}</td></tr>`).join('')}</table></div>
   ${s.lic?`<div class="alert" style="margin-top:12px">⚠ มี ${s.lic} คิวที่ลิขสิทธิ์ยังไม่เคลียร์ (ต้องซื้อ / ยังไม่ระบุ) — ควรจัดการก่อนส่งงานจริง</div>`:''}`;
 }
-// inline editing without full re-render (keeps focus while tabbing)
-document.getElementById('app').addEventListener('change',e=>{
+function handleSoundEdit(e){
   const t=e.target;if(view!=='sound')return;const j=curSoundJob();if(!j)return;
-  if(t.classList.contains('sm')){
+  if(t.classList.contains('smeta-in')){
     const f=t.dataset.f;if(f==='client')j.client=t.value;else j.smeta[f]=f==='fps'?+t.value:t.value;save();
-    if(f==='fps')render();return;
+    if(f==='fps'&&e.type==='change')render();return;
   }
   if(!t.classList.contains('ci'))return;
   const c=j.cues.find(x=>x.id===t.dataset.id);if(!c)return;
-  c[t.dataset.f]=t.value.trim();save();
-  if(t.classList.contains('tc')){t.classList.toggle('bad',parseTC(t.value,j.smeta.fps)===null);$('#dur_'+c.id).textContent=fmtDur(cueDur(c,j.smeta.fps))}
-  $('#cueSummary').innerHTML=cueSummaryHTML(j);
-});
-function addCue(){const j=curSoundJob(),last=j.cues[j.cues.length-1];
+  c[t.dataset.f]=t.tagName==='SELECT'?t.value:(e.type==='change'?t.value.trim():t.value);save();
+  if(t.classList.contains('tc')){
+    t.classList.toggle('bad',parseTC(t.value,j.smeta.fps)===null);
+    const durEl=$('#dur_'+c.id);if(durEl)durEl.textContent=fmtDur(cueDur(c,j.smeta.fps));
+  }
+  const sumEl=$('#cueSummary');if(sumEl)sumEl.innerHTML=cueSummaryHTML(j);
+}
+document.getElementById('app').addEventListener('input',handleSoundEdit);
+document.getElementById('app').addEventListener('change',handleSoundEdit);
+function addCue(){const j=curSoundJob();if(!j)return quickSoundJob();const last=j.cues[j.cues.length-1];
   j.cues.push({id:uid(),tcIn:last?last.tcOut:'',tcOut:'',scene:last?last.scene:'',cat:'SFX',desc:'',license:'ทำเอง / อัดเอง',status:'รอทำ',note:''});save();render();
   const ins=document.querySelectorAll('.cue .tc');if(ins.length)ins[ins.length-(last&&last.tcOut?1:2)].focus();}
-function delCue(i){const j=curSoundJob();if(!confirm('ลบคิว #'+(i+1)+'?'))return;j.cues.splice(i,1);save();render()}
-function dupCue(i){const j=curSoundJob();j.cues.splice(i+1,0,{...j.cues[i],id:uid()});save();render()}
-function moveCue(i,d){const j=curSoundJob(),k=i+d;if(k<0||k>=j.cues.length)return;[j.cues[i],j.cues[k]]=[j.cues[k],j.cues[i]];save();render()}
-function sortCues(){const j=curSoundJob(),f=j.smeta.fps;j.cues.sort((a,b)=>{const x=parseTC(a.tcIn,f),y=parseTC(b.tcIn,f);return(typeof x==='number'?x:1e9)-(typeof y==='number'?y:1e9)});save();render()}
-const safeName=s=>String(s||'project').replace(/[\\/:*?"<>|]+/g,'_').trim();
+function delCue(i){const j=curSoundJob();if(!j||!confirm('ลบคิว #'+(i+1)+'?'))return;j.cues.splice(i,1);save();render()}
+function dupCue(i){const j=curSoundJob();if(!j)return;j.cues.splice(i+1,0,{...j.cues[i],id:uid()});save();render()}
+function moveCue(i,d){const j=curSoundJob();if(!j)return;const k=i+d;if(k<0||k>=j.cues.length)return;[j.cues[i],j.cues[k]]=[j.cues[k],j.cues[i]];save();render()}
+function sortCues(){const j=curSoundJob();if(!j)return;const f=j.smeta.fps;j.cues.sort((a,b)=>{const x=parseTC(a.tcIn,f),y=parseTC(b.tcIn,f);return(typeof x==='number'?x:1e9)-(typeof y==='number'?y:1e9)});save();render()}
+const safeName=s=>String(s||'project').replace(/[\\/:*?"<>|]+/g,'_').trim()||'document';
 
 function exportCueCSV(){
   const j=curSoundJob();if(!j||!j.cues.length)return alert('ยังไม่มีคิวให้ export');
@@ -460,7 +550,6 @@ async function exportCueXLSX(){
     if(stFill[c.status])r.getCell(9).fill={type:'pattern',pattern:'solid',fgColor:{argb:stFill[c.status]}};
     if(c.license==='ต้องซื้อลิขสิทธิ์'||c.license==='ยังไม่ระบุ')r.getCell(8).font={name:font,size:10,color:{argb:'FFC0392B'}};});
   ws.autoFilter={from:'A8',to:'J'+(8+j.cues.length)};
-  // summary sheet
   const s=cueSummary(j),ss=wb.addWorksheet('สรุป');ss.columns=[{width:22},{width:12},{width:16}];
   ss.getCell('A1').value=j.title+' — สรุป ('+m.version+')';ss.getCell('A1').font={name:font,size:13,bold:true};
   const table=(start,head,rows)=>{const h=ss.getRow(start);h.values=head;h.eachCell(c=>{c.font={name:font,size:10,bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:DARK}};c.border=border});
@@ -546,56 +635,45 @@ async function exportCuePNG(){
 }
 
 /* ================= QUOTATION ================= */
-const QSTAT={draft:'ร่าง',sent:'ส่งแล้ว',won:'อนุมัติ',lost:'ไม่ผ่าน'};
+const QSTAT={draft:'ร่าง',sent:'ส่งแล้ว',won:'อนุมัติ',lost:'ยกเลิก/ไม่ผ่าน'};
 const QPRESET=[
   ['— งานวิดีโอ —'],['ค่าถ่ายทำ','วัน'],['ค่าตัดต่อ','งาน'],['แก้สี (Color grading)','งาน'],['ค่าอุปกรณ์ไฟ / เสียง','วัน'],['ค่าเดินทาง','เที่ยว'],
   ['— งานเสียง —'],['Sound Design','นาที'],['Mix & Master','งาน'],['อัดเสียงพากย์ (VO)','ชั่วโมง'],['Foley / SFX เพิ่มเติม','งาน'],['ส่งไฟล์ Stems แยก','ชุด']
 ];
-const DEF_TERMS=`1. ชำระมัดจำ 50% เมื่อยืนยันงาน ส่วนที่เหลือชำระก่อนส่งไฟล์งานจริง
-2. ราคารวมการแก้ไขงาน 2 ครั้ง การแก้ไขเพิ่มเติมคิดค่าบริการตามที่ตกลง
-3. ส่งร่างแรกภายใน 7 วันทำการ หลังได้รับข้อมูลครบถ้วน
-4. ไม่รวมค่าลิขสิทธิ์เพลง / เสียงที่ต้องซื้อเพิ่ม (ถ้ามี)`;
-db.company=db.company||{name:'5th Season Production House',address:'',taxId:'',phone:'',email:'',bank:'',signer:''};
-db.quotes=db.quotes||[];
 let quoteId=null;
 const money=n=>(+n||0).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
 const thDate=s=>s?new Date(s+'T00:00').toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'}):'-';
-const addDays=(s,n)=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()+(+n||0));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const addDays=(s,n)=>{if(!s)return '';const d=new Date(s+'T00:00');if(isNaN(d))return '';d.setDate(d.getDate()+(+n||0));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function bahtText(num){
   const D=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'],P=['','สิบ','ร้อย','พัน','หมื่น','แสน'];
   const words=str=>{str=str.replace(/^0+/,'');if(!str)return 'ศูนย์';const gs=[];while(str.length>6){gs.unshift(str.slice(-6));str=str.slice(0,-6)}gs.unshift(str);
     let out='',seen=false;gs.forEach((g,gi)=>{const L=g.length;for(let i=0;i<L;i++){const d=+g[i],pos=L-1-i;if(!d)continue;
       if(pos===1)out+=d===1?'สิบ':d===2?'ยี่สิบ':D[d]+'สิบ';else if(pos===0)out+=(d===1&&(seen||/[1-9]/.test(g.slice(0,i))))?'เอ็ด':D[d];else out+=D[d]+P[pos];}
       if(/[1-9]/.test(g))seen=true;if(gi<gs.length-1)out+='ล้าน';});return out;};
-  const [b,s]=(Math.round((+num||0)*100)/100).toFixed(2).split('.');
+  const [b,s]=(Math.round(Math.max(0,+num||0)*100)/100).toFixed(2).split('.');
   return (+b?words(b)+'บาท':(+s?'':'ศูนย์บาท'))+(+s?words(s)+'สตางค์':'ถ้วน');
 }
 function nextQuoteNo(){
+  const quotes=Array.isArray(db.quotes)?db.quotes:[];
   const d=new Date(),pre='QT'+String(d.getFullYear()+543).slice(-2)+String(d.getMonth()+1).padStart(2,'0')+'-';
-  const n=db.quotes.filter(q=>q.no.startsWith(pre)).map(q=>parseInt(q.no.slice(pre.length))||0);
+  const n=quotes.map(q=>String(q?.no||'')).filter(no=>no.startsWith(pre)).map(no=>parseInt(no.slice(pre.length),10)||0);
   return pre+String((n.length?Math.max(...n):0)+1).padStart(3,'0');
 }
 function newQuote(){
-  return {id:uid(),no:nextQuoteNo(),date:todayStr(),validDays:30,status:'draft',project:'',
+  return normQuote({id:uid(),no:nextQuoteNo(),date:todayStr(),validDays:30,status:'draft',project:'',
     signer:db.company?.signer||'',signDate:todayStr(),useSign:true,
     client:{name:'',address:'',taxId:'',contact:'',phone:'',email:''},
-    items:[{id:uid(),desc:'',detail:'',qty:1,unit:'งาน',price:0}],discount:0,discountType:'amt',vat:false,wht:false,whtRate:3,terms:DEF_TERMS,note:''};
-}
-function normQuote(q){
-  if(!q)return q;
-  if(q.useSign===undefined)q.useSign=true;
-  if(q.signer===undefined||(!q.signer&&db.company?.signer))q.signer=db.company?.signer||'';
-  if(q.signDate===undefined)q.signDate=q.date||todayStr();
-  return q;
+    items:[{id:uid(),desc:'',detail:'',qty:1,unit:'งาน',price:0}],discount:0,discountType:'amt',vat:false,wht:false,whtRate:3,terms:DEF_TERMS,note:''});
 }
 function qCalc(q){
-  const sub=q.items.reduce((s,i)=>s+(+i.qty||0)*(+i.price||0),0);
+  const items=Array.isArray(q.items)?q.items:[];
+  const sub=items.reduce((s,i)=>s+(+i.qty||0)*(+i.price||0),0);
   const disc=Math.min(sub,q.discountType==='pct'?sub*(+q.discount||0)/100:(+q.discount||0));
   const base=sub-disc,vat=q.vat?base*0.07:0,grand=base+vat,wht=q.wht?base*(+q.whtRate||0)/100:0;
   return{sub,disc,base,vat,grand,wht,net:grand-wht};
 }
 const getPath=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
-const setPath=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v};
+const setPath=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();const t=ks.reduce((a,k)=>(a[k]=a[k]||{}),o);t[l]=v};
 
 const getSig=()=>db.company?.sigData||'';
 function uploadSig(inp){
@@ -621,37 +699,40 @@ function uploadSig(inp){
       const th=Math.min(260,sh),tw=Math.max(1,Math.round(sw*th/sh));
       const out=document.createElement('canvas');out.width=tw;out.height=th;
       out.getContext('2d').drawImage(cv,sx,sy,sw,sh,0,0,tw,th);
+      db.company=db.company||defCompany();
       db.company.sigData=out.toDataURL('image/png');save();render();
     };
     img.src=r.result;
   };
-  r.readAsDataURL(f);
+  r.readAsDataURL(f);inp.value='';
 }
-function clearSig(){if(!confirm('ลบรูปลายเซ็นออกจากเบราว์เซอร์เครื่องนี้?'))return;delete db.company.sigData;save();render()}
+function clearSig(){if(!confirm('ลบรูปลายเซ็นออกจากระบบ?'))return;if(db.company)delete db.company.sigData;save();render()}
 function sigBoxHTML(){
   const sig=getSig();
   return `<div style="display:flex;align-items:center;gap:8px">
     ${sig?`<div style="background:#fff;border-radius:8px;padding:6px 10px"><img src="${sig}" style="height:44px;display:block" alt="signature"></div>`:''}
     <div style="display:flex;flex-direction:column;gap:4px">
-      <label class="btn ghost sm" style="margin:0;text-align:center">${sig?'เปลี่ยนลายเซ็น':'+ อัปโหลดลายเซ็น'}<input type="file" accept="image/*" style="display:none" onchange="uploadSig(this)"></label>
-      ${sig?`<button class="btn danger sm" onclick="clearSig()">ลบลายเซ็น</button>`:`<span class="muted" style="font-size:11.5px">เก็บเฉพาะในเครื่องนี้ (ไม่ขึ้นเว็บสาธารณะ)</span>`}
+      <label class="btn ghost sm" style="margin:0;text-align:center;cursor:pointer">${sig?'เปลี่ยนลายเซ็น':'+ อัปโหลดลายเซ็น'}<input type="file" accept="image/*" style="display:none" onchange="uploadSig(this)"></label>
+      ${sig?`<button type="button" class="btn danger sm" onclick="clearSig()">ลบลายเซ็น</button>`:`<span class="muted" style="font-size:11.5px">เก็บปลอดภัยส่วนตัว (ไม่ขึ้นโค้ดสาธารณะ)</span>`}
     </div>
   </div>`;
 }
 function vQuote(){
-  db.company=db.company||{name:'5th Season Production House',address:'',taxId:'',phone:'',email:'',bank:'',signer:''};db.quotes=db.quotes||[];
-  const q=normQuote(db.quotes.find(x=>x.id===quoteId));
+  db.company=db.company||defCompany();
+  db.quotes=Array.isArray(db.quotes)?db.quotes:[];
+  const q=quoteId?normQuote(db.quotes.find(x=>x.id===quoteId)):null;
+  if(quoteId&&!q)quoteId=null;
   return q?vQuoteEdit(q):vQuoteList();
 }
 function vQuoteList(){
-  const c=db.company,list=[...db.quotes].sort((a,b)=>b.no.localeCompare(a.no));
+  const c=db.company,list=[...db.quotes].sort((a,b)=>String(b.no||'').localeCompare(String(a.no||'')));
   const cf=(k,label,ph='')=>`<div><label>${label}</label><input class="cf" data-k="${k}" value="${esc(c[k])}" placeholder="${ph}"></div>`;
-  return `<div class="row between" style="margin-bottom:14px"><h2 style="margin:0">ใบเสนอราคา</h2><button class="btn" onclick="createQuote()">+ สร้างใบเสนอราคา</button></div>
+  return `<div class="row between" style="margin-bottom:14px"><h2 style="margin:0">ใบเสนอราคา</h2><button type="button" class="btn" onclick="createQuote()">+ สร้างใบเสนอราคา</button></div>
   <div class="card" style="margin-bottom:14px">${list.length?`<table><tr><th>เลขที่</th><th>วันที่</th><th>ลูกค้า</th><th>โปรเจกต์</th><th style="text-align:right">ยอดรวม</th><th>สถานะ</th><th></th></tr>
-    ${list.map(q=>`<tr><td style="cursor:pointer" onclick="quoteId='${q.id}';render()"><b>${esc(q.no)}</b></td><td>${thDate(q.date)}</td><td>${esc(q.client.name||'-')}</td><td>${esc(q.project||'-')}</td>
-      <td style="text-align:right">${money(qCalc(q).grand)}</td><td><span class="tag ${q.status==='won'?'ok':q.status==='lost'?'bad':q.status==='sent'?'warn':''}">${QSTAT[q.status]}</span></td>
-      <td class="row" style="gap:4px;justify-content:flex-end"><button class="btn ghost sm" onclick="quoteId='${q.id}';render()">เปิด</button><button class="btn ghost sm" onclick="dupQuote('${q.id}')">ทำซ้ำ</button><button class="btn danger sm" onclick="delQuote('${q.id}')">ลบ</button></td></tr>`).join('')}</table>`
-    :'<div class="empty">ยังไม่มีใบเสนอราคา</div>'}</div>
+    ${list.map(q=>`<tr><td style="cursor:pointer" onclick="quoteId='${q.id}';render()"><b>${esc(q.no)}</b></td><td>${thDate(q.date)}</td><td>${esc(q.client?.name||'-')}</td><td>${esc(q.project||'-')}</td>
+      <td style="text-align:right">${money(qCalc(q).grand)}</td><td><span class="tag ${q.status==='won'?'ok':q.status==='lost'?'bad':q.status==='sent'?'warn':''}">${QSTAT[q.status]||q.status}</span></td>
+      <td class="row" style="gap:4px;justify-content:flex-end"><button type="button" class="btn ghost sm" onclick="quoteId='${q.id}';render()">เปิด</button><button type="button" class="btn ghost sm" onclick="dupQuote('${q.id}')">ทำซ้ำ</button><button type="button" class="btn danger sm" onclick="delQuote('${q.id}')">ลบ</button></td></tr>`).join('')}</table>`
+    :`<div class="empty"><div style="margin-bottom:10px">ยังไม่มีใบเสนอราคา</div><button type="button" class="btn" onclick="createQuote()">+ สร้างใบเสนอราคาใบแรก</button></div>`}</div>
   <div class="card"><h3>ข้อมูลบริษัท & ลายเซ็นเริ่มต้น (ใช้กับใบเสนอราคาทุกใบ)</h3>
     <div class="row" style="gap:16px;align-items:flex-start">
       <div style="display:flex;flex-direction:column;gap:10px;align-items:center">
@@ -664,14 +745,20 @@ function vQuoteList(){
       <label>ข้อมูลบัญชีรับเงิน</label><input class="cf" data-k="bank" value="${esc(c.bank)}" placeholder="เช่น กสิกรไทย 123-4-56789-0 ชื่อบัญชี ...">
     </div></div></div>`;
 }
+function clearSignDate(){
+  const q=curQuote();if(!q)return;
+  q.signDate='';save();
+  const inp=$('input.qf[data-k="signDate"]');if(inp)inp.value='';
+  const prev=$('#qpreview');if(prev)prev.innerHTML=quoteDocHTML(q);
+}
 function vQuoteEdit(q){
   const c=q.client,t=qCalc(q);
   const f=(k,label,type='text',ph='')=>`<div><label>${label}</label><input type="${type}" class="qf" data-k="${k}" value="${esc(getPath(q,k))}" placeholder="${ph}"></div>`;
   const jobs=db.jobs.filter(j=>j.status!=='cancel');
   return `<div class="row between qtool">
-    <div class="row"><button class="btn ghost sm" onclick="quoteId=null;render()">‹ กลับ</button><h2 style="margin:0">${esc(q.no)}</h2>
+    <div class="row"><button type="button" class="btn ghost sm" onclick="quoteId=null;render()">‹ กลับหน้ารายการ</button><h2 style="margin:0" id="qhead_no">${esc(q.no)}</h2>
       <select class="qf" data-k="status" style="width:auto">${Object.entries(QSTAT).map(([k,v])=>`<option value="${k}" ${q.status===k?'selected':''}>${v}</option>`).join('')}</select></div>
-    <div class="row"><button class="btn ghost" onclick="exportQuotePNG()">🖼 รูปภาพ</button><button class="btn" onclick="exportQuotePDF()">📄 PDF</button></div></div>
+    <div class="row"><button type="button" class="btn ghost" onclick="exportQuotePNG()">🖼 รูปภาพ (.png)</button><button type="button" class="btn" onclick="exportQuotePDF()">📄 PDF</button></div></div>
   <div class="grid g2" style="margin-bottom:14px">
     <div class="card"><h3>เอกสาร</h3>
       <div class="f3">${f('no','เลขที่')}${f('date','วันที่ออกเอกสาร','date')}${f('validDays','ยืนราคา (วัน)','number')}</div>
@@ -688,14 +775,14 @@ function vQuoteEdit(q){
     <div class="row" style="gap:16px;align-items:flex-end">
       ${sigBoxHTML()}
       <div style="flex:1;min-width:200px"><label style="margin-top:0">ชื่อผู้เสนอราคา (แสดงในวงเล็บใต้ลายเซ็น)</label><input class="qf" data-k="signer" value="${esc(q.signer)}" placeholder="พิมพ์ชื่อ-นามสกุลผู้เสนอราคา"></div>
-      <div style="min-width:190px"><label style="margin-top:0">วันที่ลงนามส่งลูกค้า <a href="#" class="muted" style="font-size:11.5px" onclick="event.preventDefault();curQuote().signDate='';save();render()">(เว้นว่าง)</a></label><input type="date" class="qf" data-k="signDate" value="${esc(q.signDate)}"></div>
+      <div style="min-width:190px"><label style="margin-top:0">วันที่ลงนามส่งลูกค้า <a href="#" class="muted" style="font-size:11.5px" onclick="event.preventDefault();clearSignDate()">(เว้นว่าง)</a></label><input type="date" class="qf" data-k="signDate" value="${esc(q.signDate)}"></div>
       <label class="chk" style="margin:0 0 8px"><input type="checkbox" class="qf" data-k="useSign" ${q.useSign!==false?'checked':''}> แสดงรูปลายเซ็น</label>
     </div>
   </div>
   <div class="card" style="margin-bottom:14px">
-    <div class="row between" style="margin-bottom:8px"><h3 style="margin:0">รายการ</h3>
-      <div class="row"><select style="width:auto" onchange="addQItem(this.value);this.value=''"><option value="">+ เพิ่มจากรายการด่วน</option>${QPRESET.map((p,i)=>p.length===1?`<option disabled>${p[0]}</option>`:`<option value="${i}">${p[0]} (${p[1]})</option>`).join('')}</select>
-      <button class="btn sm" onclick="addQItem()">+ เพิ่มรายการ</button></div></div>
+    <div class="row between" style="margin-bottom:8px"><h3 style="margin:0">รายการ (${q.items.length})</h3>
+      <div class="row"><select style="width:auto" onchange="if(this.value!==''){addQItem(+this.value);this.value=''}"><option value="">+ เพิ่มจากรายการด่วน</option>${QPRESET.map((p,i)=>p.length===1?`<option disabled>${p[0]}</option>`:`<option value="${i}">${p[0]} (${p[1]})</option>`).join('')}</select>
+      <button type="button" class="btn sm" onclick="addQItem()">+ เพิ่มรายการ</button></div></div>
     <div style="overflow-x:auto"><table class="qitems"><tr><th>#</th><th>รายการ / รายละเอียด</th><th>จำนวน</th><th>หน่วย</th><th>ราคา/หน่วย</th><th style="text-align:right">จำนวนเงิน</th><th></th></tr>
     ${q.items.map((it,i)=>`<tr><td class="num" style="padding-top:10px;color:var(--muted)">${i+1}</td>
       <td><input class="qi" data-id="${it.id}" data-k="desc" value="${esc(it.desc)}" placeholder="ชื่อรายการ"><input class="qi" data-id="${it.id}" data-k="detail" value="${esc(it.detail)}" placeholder="รายละเอียด (ไม่บังคับ)" style="margin-top:4px;font-size:12.5px;color:var(--muted)"></td>
@@ -766,7 +853,7 @@ const QUOTE_CSS=`
 .qd .foot{margin-top:22px;border-top:1px solid #ddd;padding-top:8px;font-size:10.5px;color:#999;display:flex;justify-content:space-between}
 `;
 function quoteDocHTML(q){
-  const c=db.company,cl=q.client,t=qCalc(q),logo=typeof LOGO_DATA!=='undefined'?LOGO_DATA:'',sig=getSig();
+  const c=db.company||defCompany(),cl=q.client||{},t=qCalc(q),logo=typeof LOGO_DATA!=='undefined'?LOGO_DATA:'',sig=getSig();
   const signerName=(q.signer||c.signer||'').trim();
   const coLines=[c.address,c.taxId&&('เลขประจำตัวผู้เสียภาษี '+c.taxId),[c.phone&&('โทร '+c.phone),c.email].filter(Boolean).join('  ·  ')].filter(Boolean).map(esc).join('\n');
   return `<div class="qd">
@@ -793,29 +880,61 @@ function quoteDocHTML(q){
   <div class="foot"><span>${esc(c.name)}</span><span>${esc(q.no)}</span></div>
   </div>`;
 }
-// editing
-document.getElementById('app').addEventListener('input',e=>{
+function handleQuoteEdit(e){
   if(view!=='quote')return;const t=e.target;
-  if(t.classList.contains('cf')){db.company[t.dataset.k]=t.value;save();return}
+  if(t.classList.contains('cf')){db.company=db.company||defCompany();db.company[t.dataset.k]=t.value;save();return}
   const q=db.quotes.find(x=>x.id===quoteId);if(!q)return;
-  if(t.classList.contains('qf')){const k=t.dataset.k;let v=t.type==='checkbox'?t.checked:t.value;
-    if(['validDays','discount','whtRate'].includes(k))v=+v||0;setPath(q,k,v);if(k==='signer'&&v.trim())db.company.signer=v.trim();}
-  else if(t.classList.contains('qi')){const it=q.items.find(x=>x.id===t.dataset.id);if(!it)return;const k=t.dataset.k;
-    it[k]=(k==='qty'||k==='price')?(+t.value||0):t.value;$('#amt_'+it.id).textContent=money((+it.qty||0)*(+it.price||0));}
-  else return;
-  save();$('#qtot').innerHTML=qTotHTML(qCalc(q),q);$('#qpreview').innerHTML=quoteDocHTML(q);
+  if(t.classList.contains('qf')){
+    const k=t.dataset.k;let v=t.type==='checkbox'?t.checked:t.value;
+    if(['validDays','discount','whtRate'].includes(k))v=+v||0;
+    setPath(q,k,v);
+    if(k==='signer'&&String(v).trim()){db.company=db.company||defCompany();db.company.signer=String(v).trim()}
+    if(k==='no'){const h=$('#qhead_no');if(h)h.textContent=v||'-'}
+  }else if(t.classList.contains('qi')){
+    const it=q.items.find(x=>x.id===t.dataset.id);if(!it)return;const k=t.dataset.k;
+    it[k]=(k==='qty'||k==='price')?(+t.value||0):t.value;
+    const amtEl=$('#amt_'+it.id);if(amtEl)amtEl.textContent=money((+it.qty||0)*(+it.price||0));
+  }else return;
+  save();
+  const totEl=$('#qtot');if(totEl)totEl.innerHTML=qTotHTML(qCalc(q),q);
+  const prevEl=$('#qpreview');if(prevEl)prevEl.innerHTML=quoteDocHTML(q);
+}
+document.getElementById('app').addEventListener('input',handleQuoteEdit);
+document.getElementById('app').addEventListener('change',e=>{
+  if(view==='quote'&&(e.target.type==='checkbox'||e.target.tagName==='SELECT'||e.target.type==='date')&&e.target.classList.contains('qf'))handleQuoteEdit(e);
 });
-document.getElementById('app').addEventListener('change',e=>{if(view==='quote'&&(e.target.type==='checkbox'||e.target.tagName==='SELECT')&&e.target.classList.contains('qf'))e.target.dispatchEvent(new Event('input',{bubbles:true}))});
-function createQuote(){const q=newQuote();db.quotes.push(q);save();quoteId=q.id;render()}
-function dupQuote(id){const s=db.quotes.find(x=>x.id===id),q=JSON.parse(JSON.stringify(s));q.id=uid();q.no=nextQuoteNo();q.date=todayStr();q.signDate=todayStr();q.status='draft';q.items.forEach(i=>i.id=uid());db.quotes.push(q);save();quoteId=q.id;render()}
-function delQuote(id){const q=db.quotes.find(x=>x.id===id);if(!confirm('ลบใบเสนอราคา '+q.no+'?'))return;db.quotes=db.quotes.filter(x=>x.id!==id);save();render()}
+function createQuote(){
+  db.quotes=Array.isArray(db.quotes)?db.quotes:[];
+  const q=newQuote();db.quotes.push(q);quoteId=q.id;view='quote';save();render();
+}
+function dupQuote(id){
+  const s=db.quotes.find(x=>x.id===id);if(!s)return;
+  const q=normQuote(JSON.parse(JSON.stringify(s)));
+  q.id=uid();q.no=nextQuoteNo();q.date=todayStr();q.signDate=todayStr();q.status='draft';
+  q.items.forEach(i=>i.id=uid());
+  db.quotes.push(q);quoteId=q.id;save();render();
+}
+function delQuote(id){
+  const q=db.quotes.find(x=>x.id===id);if(!q||!confirm('ลบใบเสนอราคา '+q.no+'?'))return;
+  db.quotes=db.quotes.filter(x=>x.id!==id);if(quoteId===id)quoteId=null;save();render();
+}
 function curQuote(){return normQuote(db.quotes.find(x=>x.id===quoteId))}
-function addQItem(pi){const q=curQuote();if(pi==='')return;const p=pi!==undefined?QPRESET[+pi]:null;
-  q.items.push({id:uid(),desc:p?p[0]:'',detail:'',qty:1,unit:p?p[1]:'งาน',price:0});save();render();
-  const ps=document.querySelectorAll('.qitems input[data-k="'+(p?'price':'desc')+'"]');ps[ps.length-1]?.focus();}
-function delQItem(i){const q=curQuote();q.items.splice(i,1);save();render()}
-function moveQItem(i,d){const q=curQuote(),k=i+d;if(k<0||k>=q.items.length)return;[q.items[i],q.items[k]]=[q.items[k],q.items[i]];save();render()}
-function fillFromJob(id){const q=curQuote(),j=db.jobs.find(x=>x.id===id);if(!j)return;q.project=j.title;if(j.client&&!q.client.name)q.client.name=j.client;save();render()}
+function addQItem(pi){
+  const q=curQuote();if(!q)return;
+  const p=(pi!==undefined&&pi!==null&&pi!=='')?QPRESET[+pi]:null;
+  q.items.push({id:uid(),desc:p?p[0]:'',detail:'',qty:1,unit:p?p[1]:'งาน',price:0});
+  save();render();
+  const ps=document.querySelectorAll('.qitems input[data-k="'+(p?'price':'desc')+'"]');
+  ps[ps.length-1]?.focus();
+}
+function delQItem(i){
+  const q=curQuote();if(!q)return;
+  if(q.items.length<=1){q.items[0]={id:uid(),desc:'',detail:'',qty:1,unit:'งาน',price:0}}
+  else q.items.splice(i,1);
+  save();render();
+}
+function moveQItem(i,d){const q=curQuote();if(!q)return;const k=i+d;if(k<0||k>=q.items.length)return;[q.items[i],q.items[k]]=[q.items[k],q.items[i]];save();render()}
+function fillFromJob(id){const q=curQuote(),j=db.jobs.find(x=>x.id===id);if(!q||!j)return;q.project=j.title;if(j.client&&!q.client.name)q.client.name=j.client;save();render()}
 function quoteCheck(q){
   const empty=q.items.filter(i=>!i.desc.trim()||!(+i.price));
   if(empty.length&&!confirm(`มี ${empty.length} รายการที่ยังไม่ใส่ชื่อหรือราคา (ราคา 0) ต้องการ export ต่อ?`))return false;
@@ -845,7 +964,7 @@ async function exportQuotePNG(){
   catch(e){alert('สร้างรูปไม่สำเร็จ: '+e.message)}finally{host.remove()}
 }
 
-/* ================= MODALS ================= */
+/* ================= MODALS (SURGICAL UPDATES — NO FIELD WIPING) ================= */
 const modal=html=>{$('#modal').innerHTML=html;$('#modalBg').classList.add('show')};
 const closeModal=()=>$('#modalBg').classList.remove('show');
 $('#modalBg').onclick=e=>{if(e.target.id==='modalBg')closeModal()};
@@ -857,62 +976,109 @@ function openJob(id,date){
   draft=j?JSON.parse(JSON.stringify(j)):{id:uid(),title:'',client:'',type:'video',date:date||todayStr(),start:'09:00',end:'17:00',deadline:'',location:'',status:'plan',equipment:[],tasks:TEMPLATES.video.map(([stage,text])=>({stage,text,done:false})),notes:'',isNew:true};
   drawJob();
 }
+function computeJobBusy(d){
+  const busy={};
+  db.jobs.filter(o=>o.id!==d.id&&active(o)&&overlap(o,d)).forEach(o=>o.equipment.forEach(e=>busy[e]=o.title));
+  return busy;
+}
+function jobEqListHTML(d){
+  const busy=computeJobBusy(d);
+  return db.eq.map(e=>`<label><input type="checkbox" class="j_eq" value="${e.id}" ${d.equipment.includes(e.id)?'checked':''} ${e.status!=='ok'?'disabled':''}>
+    <span>${esc(e.name)} ${e.status!=='ok'?'<span class="busy">(ไม่พร้อมใช้)</span>':''}<span id="jbusy_${e.id}" class="busy">${busy[e.id]?`<br>ติดงาน: ${esc(busy[e.id])}`:''}</span></span></label>`).join('');
+}
+function jobTasksHTML(d){
+  let lastStage='';
+  return d.tasks.map((t,i)=>{
+    const h=t.stage!==lastStage?`<div class="stage">${esc(t.stage)}</div>`:'';lastStage=t.stage;
+    return h+`<div class="row between"><label style="flex:1"><input type="checkbox" class="j_task" data-i="${i}" ${t.done?'checked':''} onchange="toggleJobTask(${i},this.checked)"> ${esc(t.text)}</label><a href="#" class="muted" style="font-size:12px" onclick="event.preventDefault();removeJobTask(${i})">ลบ</a></div>`;
+  }).join('')+`<div class="row" style="margin-top:8px"><input id="j_newtask" placeholder="เพิ่มขั้นตอน..." style="flex:1" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();addTask()}"><button type="button" class="btn ghost sm" onclick="addTask()">เพิ่ม</button></div>`;
+}
 function drawJob(){
   const d=draft;
-  // which equipment is busy at that time in other jobs
-  const busy={};db.jobs.filter(o=>o.id!==d.id&&active(o)&&overlap(o,d)).forEach(o=>o.equipment.forEach(e=>busy[e]=o.title));
-  let lastStage='';
-  modal(`<div class="row between"><h2 style="margin:0">${d.isNew?'เพิ่มงานใหม่':'รายละเอียดงาน'}</h2><button class="btn ghost sm" onclick="closeModal()">✕</button></div>
+  modal(`<div class="row between"><h2 style="margin:0">${d.isNew?'เพิ่มงานใหม่':'รายละเอียดงาน'}</h2><button type="button" class="btn ghost sm" onclick="closeModal()">✕</button></div>
   <label>ชื่องาน *</label><input id="j_title" value="${esc(d.title)}" placeholder="เช่น รีวิวร้านกาแฟ / Sound design หนังสั้น">
   <div class="f2"><div><label>ลูกค้า</label><input id="j_client" value="${esc(d.client)}"></div>
     <div><label>ประเภทงาน</label><select id="j_type" onchange="changeType(this.value)">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${d.type===k?'selected':''}>${v}</option>`).join('')}</select></div></div>
-  <div class="f3"><div><label>วันถ่าย / วันอัด</label><input type="date" id="j_date" value="${d.date}" onchange="syncJob();drawJob()"></div>
-    <div><label>เริ่ม</label><input type="time" id="j_start" value="${d.start}" onchange="syncJob();drawJob()"></div>
-    <div><label>เลิก</label><input type="time" id="j_end" value="${d.end}" onchange="syncJob();drawJob()"></div></div>
+  <div class="f3"><div><label>วันถ่าย / วันอัด</label><input type="date" id="j_date" value="${d.date}" oninput="refreshJobBusy()" onchange="refreshJobBusy()"></div>
+    <div><label>เริ่ม</label><input type="time" id="j_start" value="${d.start}" oninput="refreshJobBusy()" onchange="refreshJobBusy()"></div>
+    <div><label>เลิก</label><input type="time" id="j_end" value="${d.end}" oninput="refreshJobBusy()" onchange="refreshJobBusy()"></div></div>
   <div class="f3"><div><label>กำหนดส่งงาน</label><input type="date" id="j_deadline" value="${d.deadline}"></div>
     <div><label>สถานที่</label><input id="j_location" value="${esc(d.location)}"></div>
     <div><label>สถานะ</label><select id="j_status">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${d.status===k?'selected':''}>${v}</option>`).join('')}</select></div></div>
 
-  <label>อุปกรณ์ที่ใช้ (เป็น Checklist จัดกระเป๋าด้วย) <a href="#" style="color:var(--accent2);font-size:12px" onclick="event.preventDefault();syncJob();draft.equipment=db.eq.filter(e=>e.status==='ok').map(e=>e.id);drawJob()">เลือกทั้งหมด</a></label>
-  <div class="eqpick">${db.eq.map(e=>`<label><input type="checkbox" class="j_eq" value="${e.id}" ${d.equipment.includes(e.id)?'checked':''} ${e.status!=='ok'?'disabled':''}>
-    <span>${esc(e.name)} ${e.status!=='ok'?'<span class="busy">(ไม่พร้อมใช้)</span>':''}${busy[e.id]?`<br><span class="busy">ติดงาน: ${esc(busy[e.id])}</span>`:''}</span></label>`).join('')}</div>
+  <label>อุปกรณ์ที่ใช้ (เป็น Checklist จัดกระเป๋าด้วย) <a href="#" style="color:var(--accent2);font-size:12px" onclick="event.preventDefault();selectAllJobEq()">เลือกทั้งหมด</a></label>
+  <div class="eqpick" id="j_eqpick">${jobEqListHTML(d)}</div>
 
-  <label>ขั้นตอนงาน (${progress(d)}%)</label>
-  <div class="checklist card" style="padding:8px 12px;max-height:260px;overflow:auto">
-    ${d.tasks.map((t,i)=>{const h=t.stage!==lastStage?`<div class="stage">${esc(t.stage)}</div>`:'';lastStage=t.stage;
-      return h+`<div class="row between"><label style="flex:1"><input type="checkbox" class="j_task" data-i="${i}" ${t.done?'checked':''}> ${esc(t.text)}</label><a href="#" class="muted" style="font-size:12px" onclick="event.preventDefault();syncJob();draft.tasks.splice(${i},1);drawJob()">ลบ</a></div>`}).join('')}
-    <div class="row" style="margin-top:8px"><input id="j_newtask" placeholder="เพิ่มขั้นตอน..." style="flex:1" onkeydown="if(event.key==='Enter')addTask()"><button class="btn ghost sm" onclick="addTask()">เพิ่ม</button></div>
-  </div>
+  <label id="j_prog_lbl">ขั้นตอนงาน (${progress(d)}%)</label>
+  <div class="checklist card" id="j_taskbox" style="padding:8px 12px;max-height:260px;overflow:auto">${jobTasksHTML(d)}</div>
   <label>โน้ต</label><textarea id="j_notes" placeholder="เช่น เบอร์ติดต่อหน้างาน, ที่จอดรถ, Reference">${esc(d.notes)}</textarea>
   <div class="row between" style="margin-top:16px">
-    <div class="row">${!d.isNew?`<button class="btn danger" onclick="delJob()">ลบงาน</button><button class="btn ghost" onclick="syncJob();printSheet()">พิมพ์ Call sheet</button>`:''}</div>
-    <div class="row"><button class="btn ghost" onclick="closeModal()">ยกเลิก</button><button class="btn" onclick="saveJob()">บันทึก</button></div>
+    <div class="row">${!d.isNew?`<button type="button" class="btn danger" onclick="delJob()">ลบงาน</button><button type="button" class="btn ghost" onclick="syncJob();printSheet()">พิมพ์ Call sheet</button>`:''}</div>
+    <div class="row"><button type="button" class="btn ghost" onclick="closeModal()">ยกเลิก</button><button type="button" class="btn" onclick="saveJob()">บันทึก</button></div>
   </div>`);
 }
 function syncJob(){
-  const d=draft;['title','client','type','date','start','end','deadline','location','status','notes'].forEach(k=>{const el=$('#j_'+k);if(el)d[k]=el.value});
-  d.equipment=[...document.querySelectorAll('.j_eq:checked')].map(x=>x.value);
-  document.querySelectorAll('.j_task').forEach(x=>d.tasks[x.dataset.i].done=x.checked);
+  if(!draft)return;
+  const d=draft;
+  ['title','client','type','date','start','end','deadline','location','status','notes'].forEach(k=>{const el=$('#j_'+k);if(el)d[k]=el.value});
+  d.equipment=[...document.querySelectorAll('#j_eqpick .j_eq:checked')].map(x=>x.value);
+  document.querySelectorAll('#j_taskbox .j_task').forEach(x=>{if(d.tasks[x.dataset.i])d.tasks[x.dataset.i].done=x.checked});
+}
+function refreshJobBusy(){
+  if(!draft)return;
+  const tmp={id:draft.id,date:$('#j_date')?.value||draft.date,start:$('#j_start')?.value||draft.start,end:$('#j_end')?.value||draft.end};
+  const busy=computeJobBusy(tmp);
+  db.eq.forEach(e=>{
+    const el=$('#jbusy_'+e.id);
+    if(el)el.innerHTML=busy[e.id]?`<br>ติดงาน: ${esc(busy[e.id])}`:'';
+  });
+}
+function selectAllJobEq(){
+  if(!draft)return;
+  draft.equipment=db.eq.filter(e=>e.status==='ok').map(e=>e.id);
+  document.querySelectorAll('#j_eqpick .j_eq').forEach(cb=>{if(!cb.disabled)cb.checked=true});
+}
+function toggleJobTask(i,checked){
+  if(!draft||!draft.tasks[i])return;
+  draft.tasks[i].done=checked;
+  const lbl=$('#j_prog_lbl');if(lbl)lbl.textContent=`ขั้นตอนงาน (${progress(draft)}%)`;
+}
+function removeJobTask(i){
+  if(!draft)return;
+  draft.tasks.splice(i,1);
+  const box=$('#j_taskbox');if(box)box.innerHTML=jobTasksHTML(draft);
+  const lbl=$('#j_prog_lbl');if(lbl)lbl.textContent=`ขั้นตอนงาน (${progress(draft)}%)`;
 }
 function changeType(t){
   syncJob();
   if(draft.tasks.some(x=>x.done)&&!confirm('เปลี่ยนประเภทจะรีเซ็ตขั้นตอนงานเป็นเทมเพลตใหม่ ต้องการทำต่อ?')){$('#j_type').value=draft.type;return}
-  draft.type=t;draft.tasks=TEMPLATES[t].map(([stage,text])=>({stage,text,done:false}));drawJob();
+  draft.type=t;draft.tasks=TEMPLATES[t].map(([stage,text])=>({stage,text,done:false}));
+  const box=$('#j_taskbox');if(box)box.innerHTML=jobTasksHTML(draft);
+  const lbl=$('#j_prog_lbl');if(lbl)lbl.textContent=`ขั้นตอนงาน (${progress(draft)}%)`;
 }
-function addTask(){const v=$('#j_newtask').value.trim();if(!v)return;syncJob();draft.tasks.push({stage:'อื่นๆ',text:v,done:false});drawJob()}
+function addTask(){
+  const inp=$('#j_newtask');if(!inp)return;
+  const v=inp.value.trim();if(!v)return;
+  draft.tasks.push({stage:'อื่นๆ',text:v,done:false});
+  const box=$('#j_taskbox');if(box)box.innerHTML=jobTasksHTML(draft);
+  const lbl=$('#j_prog_lbl');if(lbl)lbl.textContent=`ขั้นตอนงาน (${progress(draft)}%)`;
+  $('#j_newtask')?.focus();
+}
 function saveJob(){
   syncJob();const d=draft;
-  if(!d.title.trim())return alert('ใส่ชื่องานก่อน');
+  if(!d.title.trim()){$('#j_title')?.focus();return alert('ใส่ชื่องานก่อน')}
+  if(!d.date)d.date=todayStr();
   if(d.start&&d.end&&toMin(d.end)<=toMin(d.start))return alert('เวลาเลิกต้องหลังเวลาเริ่ม');
   const clash=db.jobs.filter(o=>o.id!==d.id&&active(o)&&active(d)&&overlap(o,d)&&o.equipment.some(e=>d.equipment.includes(e)));
   if(clash.length&&!confirm('อุปกรณ์บางชิ้นติดงานอื่นช่วงเวลาเดียวกัน:\n'+clash.map(o=>'- '+o.title+': '+o.equipment.filter(e=>d.equipment.includes(e)).map(eqName).join(', ')).join('\n')+'\n\nบันทึกต่อหรือไม่?'))return;
-  delete d.isNew;const i=db.jobs.findIndex(x=>x.id===d.id);if(i>=0)db.jobs[i]=d;else db.jobs.push(d);
+  const clean=normJob(d);
+  const i=db.jobs.findIndex(x=>x.id===clean.id);if(i>=0)db.jobs[i]=clean;else db.jobs.push(clean);
   save();closeModal();render();
 }
 function delJob(){if(!confirm('ลบงานนี้?'))return;db.jobs=db.jobs.filter(x=>x.id!==draft.id);save();closeModal();render()}
 
 function printSheet(){
-  const d=draft;const w=window.open('','_blank');
+  const d=draft;const w=window.open('','_blank');if(!w)return alert('เบราว์เซอร์บล็อกหน้าต่างใหม่ — กรุณาอนุญาต Pop-up');
   w.document.write(`<html><head><title>Call sheet - ${esc(d.title)}</title><style>body{font-family:'Noto Sans Thai',sans-serif;padding:30px;max-width:700px;margin:auto}h1{margin:0}td{padding:6px 10px;border-bottom:1px solid #ddd}table{border-collapse:collapse;width:100%}.box{display:inline-block;width:14px;height:14px;border:1.5px solid #333;margin-right:8px;vertical-align:middle}</style></head><body>
   <div style="color:#999">5th Season Production House</div><h1>Call sheet: ${esc(d.title)}</h1>
   <table style="margin:16px 0"><tr><td><b>วันที่</b></td><td>${fmtDate(d.date)}</td></tr><tr><td><b>เวลา</b></td><td>${d.start||'-'} – ${d.end||'-'}</td></tr>
@@ -926,16 +1092,17 @@ function printSheet(){
 let eqDraft=null;
 function openEq(id){
   const e=id?db.eq.find(x=>x.id===id):{id:uid(),name:'',cat:'อื่นๆ',status:'ok',note:'',isNew:true};eqDraft=e;
-  modal(`<div class="row between"><h2 style="margin:0">${id?'แก้ไขอุปกรณ์':'เพิ่มอุปกรณ์'}</h2><button class="btn ghost sm" onclick="closeModal()">✕</button></div>
-  <label>ชื่อ *</label><input id="e_name" value="${esc(e.name)}">
+  modal(`<div class="row between"><h2 style="margin:0">${id?'แก้ไขอุปกรณ์':'เพิ่มอุปกรณ์'}</h2><button type="button" class="btn ghost sm" onclick="closeModal()">✕</button></div>
+  <label>ชื่อ *</label><input id="e_name" value="${esc(e.name)}" onkeydown="if(event.key==='Enter'&&!event.isComposing)saveEq()">
   <div class="f2"><div><label>หมวด</label><select id="e_cat">${EQCAT.map(c=>`<option ${e.cat===c?'selected':''}>${c}</option>`).join('')}</select></div>
   <div><label>สถานะ</label><select id="e_status"><option value="ok" ${e.status==='ok'?'selected':''}>พร้อมใช้</option><option value="repair" ${e.status==='repair'?'selected':''}>ซ่อม/มีปัญหา</option><option value="lost" ${e.status==='lost'?'selected':''}>หาย/เสีย</option></select></div></div>
   <label>หมายเหตุ</label><input id="e_note" value="${esc(e.note)}" placeholder="เช่น ใช้ถ่าน AA, แบตอยู่ได้ ~2 ชม.">
-  <div class="row between" style="margin-top:16px"><div>${id?`<button class="btn danger" onclick="delEq()">ลบ</button>`:''}</div>
-  <div class="row"><button class="btn ghost" onclick="closeModal()">ยกเลิก</button><button class="btn" onclick="saveEq()">บันทึก</button></div></div>`);
+  <div class="row between" style="margin-top:16px"><div>${id?`<button type="button" class="btn danger" onclick="delEq()">ลบ</button>`:''}</div>
+  <div class="row"><button type="button" class="btn ghost" onclick="closeModal()">ยกเลิก</button><button type="button" class="btn" onclick="saveEq()">บันทึก</button></div></div>`);
+  setTimeout(()=>$('#e_name')?.focus(),50);
 }
 function saveEq(){
-  const n=$('#e_name').value.trim();if(!n)return alert('ใส่ชื่ออุปกรณ์');
+  const n=$('#e_name').value.trim();if(!n){$('#e_name')?.focus();return alert('ใส่ชื่ออุปกรณ์')}
   const e={id:eqDraft.id,name:n,cat:$('#e_cat').value,status:$('#e_status').value,note:$('#e_note').value};
   const i=db.eq.findIndex(x=>x.id===e.id);if(i>=0)db.eq[i]=e;else db.eq.push(e);save();closeModal();render();
 }
@@ -970,14 +1137,15 @@ provider.setCustomParameters({ prompt: "select_account" });
 
 window.cloudUser = null;
 window.cloudStatus = "idle";
-let unsub = null, pushTimer = null, lastWriteAt = 0;
+window.cloudErrorMsg = "";
+let unsub = null, pushTimer = null, inFlightPush = false;
 
 function drawSyncBar(){
   const bar = document.getElementById("syncBar");
   if(!bar) return;
   const u = window.cloudUser, st = window.cloudStatus;
   if(!u){
-    bar.innerHTML = `<button class="btn ghost sm" onclick="window.cloudLogin()" title="ล็อกอินเพื่อซิงก์ข้อมูลข้ามคอมและมือถือ">☁ ล็อกอินซิงก์</button>`;
+    bar.innerHTML = `<button type="button" class="btn ghost sm" onclick="window.cloudLogin()" title="ล็อกอินเพื่อซิงก์ข้อมูลข้ามคอมและมือถือ">☁ ล็อกอินซิงก์</button>`;
     return;
   }
   const map = {
@@ -987,24 +1155,28 @@ function drawSyncBar(){
     error: ["var(--bad)", "ซิงก์ขัดข้อง"]
   };
   const [col, txt] = map[st] || map.connecting;
-  bar.innerHTML = `<button class="btn ghost sm" onclick="view='data';render()" title="${esc(maskEmail(u.email))}"><span style="color:${col}">●</span> ${txt}</button>`;
+  bar.innerHTML = `<button type="button" class="btn ghost sm" onclick="view='data';render()" title="${esc(maskEmail(u.email))}"><span style="color:${col}">●</span> ${txt}</button>`;
 }
 
-function setStatus(st){
+function setStatus(st, msg = ""){
   window.cloudStatus = st;
+  window.cloudErrorMsg = msg;
   drawSyncBar();
   if(view === "data") render();
 }
 
 function buildPayload(){
-  const raw = JSON.parse(JSON.stringify({
-    eq: Array.isArray(db.eq) ? db.eq : [],
-    jobs: Array.isArray(db.jobs) ? db.jobs : [],
-    quotes: Array.isArray(db.quotes) ? db.quotes : [],
-    company: (db.company && typeof db.company === "object") ? db.company : {name:"5th Season Production House",address:"",taxId:"",phone:"",email:"",bank:"",signer:""},
-    updatedAt: Date.now()
+  const normalized = normDB(db);
+  const ts = Math.max(Date.now(), window.localUpdatedAt || 0);
+  window.localUpdatedAt = ts;
+  localStorage.setItem(TS_KEY, String(ts));
+  return JSON.parse(JSON.stringify({
+    eq: normalized.eq,
+    jobs: normalized.jobs,
+    quotes: normalized.quotes,
+    company: normalized.company,
+    updatedAt: ts
   }));
-  return raw;
 }
 
 function hasLocalWork(){
@@ -1016,16 +1188,29 @@ async function pushNow(){
   if(pushTimer){ clearTimeout(pushTimer); pushTimer = null; }
   const u = window.cloudUser;
   if(!u) return;
+  if(inFlightPush){
+    pushTimer = setTimeout(pushNow, 400);
+    return;
+  }
+  inFlightPush = true;
+  const pushStartedTs = window.localUpdatedAt;
   setStatus("saving");
   try{
     const payload = buildPayload();
-    lastWriteAt = payload.updatedAt;
     await setDoc(doc(fs, "users", u.uid, "planner", "state"), payload);
     localStorage.setItem(INIT_FLAG, u.uid);
-    setStatus("synced");
+    // Clear dirty flag ONLY if no newer local edits happened while awaiting network
+    if(window.localUpdatedAt <= payload.updatedAt){
+      window.localDirty = false;
+      setStatus("synced");
+    }else{
+      pushTimer = setTimeout(pushNow, 300);
+    }
   }catch(err){
     console.error("Cloud push error:", err);
-    setStatus("error");
+    setStatus("error", "บันทึกขึ้นคลาวด์ไม่สำเร็จ (" + (err.code || err.message) + ") ข้อมูลยังอยู่ในเครื่องนี้");
+  }finally{
+    inFlightPush = false;
   }
 }
 
@@ -1033,10 +1218,11 @@ window.scheduleCloudPush = () => {
   if(!window.cloudUser) return;
   setStatus("saving");
   if(pushTimer) clearTimeout(pushTimer);
-  pushTimer = setTimeout(pushNow, 500);
+  pushTimer = setTimeout(pushNow, 450);
 };
 
 window.forceCloudPush = async () => {
+  window.localDirty = true;
   await pushNow();
   if(window.cloudStatus === "synced") alert("อัปโหลดข้อมูลขึ้นคลาวด์เรียบร้อยแล้ว");
 };
@@ -1057,13 +1243,18 @@ window.cloudLogin = async () => {
 
 window.cloudLogout = async (wipeLocal = false) => {
   if(wipeLocal && !confirm("ออกจากระบบและล้างข้อมูลที่ค้างในเบราว์เซอร์เครื่องนี้ทั้งหมด?\n(ข้อมูลบนคลาวด์ของคุณจะยังปลอดภัยอยู่ครบ)")) return;
-  if(!wipeLocal && pushTimer) await pushNow();
+  if(!wipeLocal && (pushTimer || window.localDirty)) await pushNow();
   if(pushTimer){ clearTimeout(pushTimer); pushTimer = null; }
   if(unsub){ unsub(); unsub = null; }
   await signOut(auth);
   if(wipeLocal){
     localStorage.removeItem(KEY);
+    localStorage.removeItem(TS_KEY);
     localStorage.removeItem(INIT_FLAG);
+    window.localUpdatedAt = 0;
+    window.localDirty = false;
+    quoteId = null;
+    soundJobId = null;
     db = seed();
     saveLocal();
     render();
@@ -1071,15 +1262,15 @@ window.cloudLogout = async (wipeLocal = false) => {
 };
 
 function applyCloudData(d, forceRender){
-  db = {
-    eq: Array.isArray(d.eq) ? d.eq : seed().eq,
-    jobs: Array.isArray(d.jobs) ? d.jobs : [],
-    quotes: Array.isArray(d.quotes) ? d.quotes : [],
-    company: (d.company && typeof d.company === "object") ? d.company : {name:"5th Season Production House",address:"",taxId:"",phone:"",email:"",bank:"",signer:""}
-  };
+  db = normDB(d);
+  window.localUpdatedAt = Number(d.updatedAt || Date.now());
+  window.localDirty = false;
+  localStorage.setItem(TS_KEY, String(window.localUpdatedAt));
   saveLocal();
+  const modalOpen = document.getElementById("modalBg")?.classList.contains("show");
   const ae = document.activeElement;
-  if(forceRender || !ae || !["INPUT","TEXTAREA","SELECT"].includes(ae.tagName)) render();
+  const typing = ae && ["INPUT","TEXTAREA","SELECT"].includes(ae.tagName);
+  if(forceRender || (!modalOpen && !typing)) render();
 }
 
 onAuthStateChanged(auth, async (user) => {
@@ -1098,8 +1289,12 @@ onAuthStateChanged(auth, async (user) => {
       await pushNow();
     }else{
       const cloudData = snap.data();
+      const cloudTs = Number(cloudData.updatedAt || 0);
       const alreadySyncedHere = localStorage.getItem(INIT_FLAG) === user.uid;
-      if(!alreadySyncedHere && hasLocalWork()){
+      if(window.localDirty || (alreadySyncedHere && window.localUpdatedAt > cloudTs)){
+        // User has unsaved/newer local changes made before auth finished -> push local changes up!
+        await pushNow();
+      }else if(!alreadySyncedHere && hasLocalWork() && cloudTs > 0){
         const useCloud = confirm("พบข้อมูลบนคลาวด์อยู่แล้ว:\n• กด OK (ตกลง) เพื่อดึงข้อมูลจากคลาวด์มาใช้ในเครื่องนี้\n• กด Cancel (ยกเลิก) เพื่อใช้ข้อมูลในเครื่องนี้อัปโหลดทับขึ้นคลาวด์");
         if(useCloud){
           applyCloudData(cloudData, true);
@@ -1116,13 +1311,17 @@ onAuthStateChanged(auth, async (user) => {
     }
     unsub = onSnapshot(ref, (s) => {
       if(!s.exists() || s.metadata.hasPendingWrites) return;
+      // Never overwrite local pending edits or in-flight saves!
+      if(window.localDirty || pushTimer || inFlightPush) return;
       const d = s.data();
-      if(d.updatedAt && d.updatedAt === lastWriteAt) return;
+      const incomingTs = Number(d.updatedAt || 0);
+      // Only apply genuinely newer snapshots from another device
+      if(incomingTs <= (window.localUpdatedAt || 0)) return;
       applyCloudData(d, false);
       setStatus("synced");
     }, (err) => {
       console.error("Snapshot error:", err);
-      setStatus("error");
+      setStatus("error", "การรับข้อมูลสดขัดข้อง (" + (err.code || err.message) + ")");
     });
   }catch(err){
     console.error("Initial sync error:", err);
@@ -1134,12 +1333,12 @@ onAuthStateChanged(auth, async (user) => {
       alert("บัญชี " + badEmail + " ไม่ได้รับอนุญาตให้เข้าถึงข้อมูลของ 5th Season Production House");
       return;
     }
-    setStatus("error");
+    setStatus("error", "เชื่อมต่อคลาวด์ไม่สำเร็จ (" + (err.code || err.message) + ")");
   }
 });
 
 document.addEventListener("visibilitychange", () => {
-  if(document.visibilityState === "hidden" && pushTimer) pushNow();
+  if(document.visibilityState === "hidden" && (pushTimer || window.localDirty)) pushNow();
 });
 
 drawSyncBar();
